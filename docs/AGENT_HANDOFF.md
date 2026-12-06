@@ -200,3 +200,14 @@ Read `AGENTS.md`, this handoff and `docs/TASK_QUEUE.md`, retrieve the latest Git
   - After the fix: no wrapping, overflow or overlap at 1024, 1280, 1366, 1440, 1536 or 1920 px (Chromium measurement).
   - Local checks: 22/22 Node tests, typecheck, and lint clean on the file.
 - **Next exact action:** the owner works through O-09 → O-12; then Claude does C-08 and C-09.
+
+## Reprise Taktak — 2026-12-05
+
+- Audited current `main`: HEAD at start of this pass was `fe26e18594e239c006c172bfee5a4a45d27294f5`; that commit is documentation-only (merge of PR #8). GitHub reports its `REVERS CI` push run completed successfully. No open PRs or open issues were returned by repository searches.
+- The newer deployment architecture supersedes the old README/hand-off MochaHost instructions: `reverscanada.ca` and `www` point to Coolify vps2, app `reverscanada`, auto-deploying `main`; MochaHost remains mail/cPanel only. MochaHost deploy is opt-in and is not the active website release path.
+- Last dated live proof in the 2026-11-04 Google Drive hosting MAIN FILE: `https://reverscanada.ca/healthz` returned release `91c6618` (then-current main); `/readyz` was still HTTP 503 because owner activation items O-09/O-11 remained incomplete. The same Drive file was modified 2026-11-22 but records no completion of REVERS owner items. Fresh `/healthz` and `/readyz` requests could not be completed in this session because the web fetch endpoint could not access the site; current live release/readiness is NOT re-certified.
+- Owner dependencies still recorded: O-09 Coolify runtime keys, O-10 Stripe webhook signing secret/events, O-11 apply only missing REVERS-specific migrations after checking migration history, O-12 GitHub worker secret + production URL and set `REVERS_COOLIFY_ORIGIN` only after C-09 proves readiness. C-09 depends on O-09/O-11. O-19 is needed if the agent is to use Coolify directly; the previous agent token was rotated/invalid. O-17 token rotation remains partly done.
+- No credentials were available to this pass for the REVERS Supabase project, Stripe, or Coolify. No keys were created, deleted, expired, rotated, or replaced; no migration, payment, webhook, customer email, or external message was sent. No database was touched. MongoDB is not part of the intended stack; do not introduce it.
+- Next safe sequence: owner completes O-09 and O-11 manually in the correct services; then run C-09 against the public production domain and prove exact `/healthz.release` plus `/readyz` HTTP 200; only then owner completes O-12. After that, run the full C-08 production smoke suite (forms, SMTP/email provider as configured, Stripe signed events, TAKATAK exchange/outbox, restricted support access) and record exact evidence. Do not mark 100% until each passes.
+
+Signed: Taktak.
