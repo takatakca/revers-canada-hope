@@ -1,4 +1,4 @@
-- 2026-12-05 | Taktak | main → direct commit | blocked: production unverified | Read-only audit of compassion-connect vs active revers-canada-hope; main `6cd57ae`, CI green, Coolify confirmation failed on preview health, production DNS/readiness unavailable | owner verifies O-09/O-11; retry C-09 only after authorized configuration; then C-08
+- 2026-12-05 | Taktak | main → direct commit | blocked: production unverified | Audited application/source SHA `6cd57ae` (CI green); added docs-only audit commits through `c19f98e`; Coolify preview confirmation failed, production DNS/readiness unavailable | await CI for docs-only HEAD `c19f98e`; owner verifies O-09/O-11, then C-09 and C-08
 - 2026-12-05 | Taktak | main → direct commit | blocked: owner activation | Audited main `fe26e185`, CI, PRs/issues, Coolify docs and Drive main file; refreshed deployment/status handoff | owner completes O-09/O-11, then agent proves C-09 readiness and runs C-08
 - 2026-10-29 | Claude | claude/header-fit-laptop → PR | active | Header fits laptop widths (no wrap over the photo) + docs/OWNER_ACTIONS.md (OWNER/CLAUDE checklist, same numbers as the Drive main file); REVERS_SESSION_SECRET + unsubscribe secret set in Coolify | owner merges, then O-09 → O-12
 - 2026-10-27 | Claude | claude/domain-on-coolify → PR #5 | done: merged e7808f3 | reverscanada.ca switched to Coolify (app renamed reverscanada); /healthz release 2f4754c over HTTPS; mail unchanged | owner adds runtime secrets + migrations, then REVERS_COOLIFY_ORIGIN=https://reverscanada.ca
@@ -68,3 +68,6 @@ Signed: Taktak.
 - Résultat : audit source/CI réussi; déploiement Coolify non certifié; production et intégrations réelles non certifiées. Ne pas annoncer « LIVE » ou « 100 % » avant preuve du SHA exact, `/readyz` HTTP 200 et vérifications fonctionnelles autorisées.
 
 — Taktak
+
+
+- Post-audit documentation commits: `69e6ee1b`, `50b279d3`, `c19f98ed` (WORKLOG, PROJECT_STATUS, AGENT_HANDOFF only; no application code/configuration). The CI run for the final documentation HEAD `c19f98ed` is `47605235282`, still in progress at the final readback; the earlier run `47605228923` for the first docs-only commit was cancelled after the subsequent commit. Do not treat the new documentation commits as CI-verified until run `47605235282` completes.
