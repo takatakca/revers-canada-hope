@@ -62,7 +62,7 @@ Deployment safety added: **reject stale CI builds** whose SHA does not equal cur
 | P0 | Owner verifies and applies only missing REVERS migrations (O-11) | owner action required; operational database access not connected | Confirm migration history, apply only missing four REVERS migrations in listed order, verify RLS and service-role paths |
 | P0 | Re-certify production health (C-09) | waiting on O-09/O-11; fresh probe unavailable in this session | Public `/healthz.release` equals current validated `main` SHA and `/readyz` is HTTP 200 |
 | P0 | Configure worker/production GitHub settings (O-12) | waiting on O-09 and C-09 | Match worker token between Coolify and GitHub; set production URL; set Coolify origin only after readiness proof |
-| P0 | Full production integration smoke (C-08) | waiting on O-09…O-11 | Verify SMTP/provider delivery, forms, signed Stripe webhook events, TAKATAK exchange/outbox, support authorization, and database readiness with evidence |
+| P0 | Full production integration smoke (C-08) | waiting on O-09…O-11 | Verify SMTP-only delivery, forms, signed Stripe webhook events, TAKATAK exchange/outbox, support authorization, and database readiness with evidence |
 
 Do not treat a successful CI run or a healthy `/healthz` alone as proof that database readiness, payments, email or TAKATAK integrations work. The 2026-11-04 Drive record reports `/readyz` 503. Current live status remains unverified until a fresh check passes.
 
