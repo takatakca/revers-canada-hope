@@ -53,3 +53,17 @@ Deployment safety added: **reject stale CI builds** whose SHA does not equal cur
 - **P0 deployment:** [Deploy 38943739162](https://github.com/takatakca/revers-canada-hope/actions/runs/38943739162) triggered by CI; still requires terminal result and then release health SHA. GitHub `production` `MOCHAHOST_HOST`, operational REVERS Supabase and DNS remain unverified/blocking until proven otherwise.
 
 **2026-10-29:** the owner's manual steps (keys, Stripe webhook, migrations, GitHub secrets, reseller account) are numbered in `docs/OWNER_ACTIONS.md` (O-09 → O-13); the agent's steps are C-08 → C-10.
+
+## Current blocking sequence — 2026-12-05
+
+| Priority | Task | State | Acceptance |
+| --- | --- | --- | --- |
+| P0 | Owner completes Coolify runtime configuration (O-09) | owner action required; no credentials available to agent | Correct REVERS Supabase, TAKATAK integration, support delegation, worker and Stripe runtime settings saved in Coolify; restart app |
+| P0 | Owner verifies and applies only missing REVERS migrations (O-11) | owner action required; operational database access not connected | Confirm migration history, apply only missing four REVERS migrations in listed order, verify RLS and service-role paths |
+| P0 | Re-certify production health (C-09) | waiting on O-09/O-11; fresh probe unavailable in this session | Public `/healthz.release` equals current validated `main` SHA and `/readyz` is HTTP 200 |
+| P0 | Configure worker/production GitHub settings (O-12) | waiting on O-09 and C-09 | Match worker token between Coolify and GitHub; set production URL; set Coolify origin only after readiness proof |
+| P0 | Full production integration smoke (C-08) | waiting on O-09…O-11 | Verify SMTP/provider delivery, forms, signed Stripe webhook events, TAKATAK exchange/outbox, support authorization, and database readiness with evidence |
+
+Do not treat a successful CI run or a healthy `/healthz` alone as proof that database readiness, payments, email or TAKATAK integrations work. The 2026-11-04 Drive record reports `/readyz` 503. Current live status remains unverified until a fresh check passes.
+
+Signed: Taktak.
