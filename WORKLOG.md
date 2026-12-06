@@ -1,3 +1,4 @@
+- 2026-12-05 | Taktak | main → direct commit | blocked: production unverified | Read-only audit of compassion-connect vs active revers-canada-hope; main `6cd57ae`, CI green, Coolify confirmation failed on preview health, production DNS/readiness unavailable | owner verifies O-09/O-11; retry C-09 only after authorized configuration; then C-08
 - 2026-12-05 | Taktak | main → direct commit | blocked: owner activation | Audited main `fe26e185`, CI, PRs/issues, Coolify docs and Drive main file; refreshed deployment/status handoff | owner completes O-09/O-11, then agent proves C-09 readiness and runs C-08
 - 2026-10-29 | Claude | claude/header-fit-laptop → PR | active | Header fits laptop widths (no wrap over the photo) + docs/OWNER_ACTIONS.md (OWNER/CLAUDE checklist, same numbers as the Drive main file); REVERS_SESSION_SECRET + unsubscribe secret set in Coolify | owner merges, then O-09 → O-12
 - 2026-10-27 | Claude | claude/domain-on-coolify → PR #5 | done: merged e7808f3 | reverscanada.ca switched to Coolify (app renamed reverscanada); /healthz release 2f4754c over HTTPS; mail unchanged | owner adds runtime secrets + migrations, then REVERS_COOLIFY_ORIGIN=https://reverscanada.ca
@@ -53,3 +54,17 @@ Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 - Next safe sequence: owner completes O-09 and O-11 manually in the correct services; then run C-09 against the public production domain and prove exact `/healthz.release` plus `/readyz` HTTP 200; only then owner completes O-12. After that, run the full C-08 production smoke suite (forms, SMTP-only delivery, Stripe signed events, TAKATAK exchange/outbox, restricted support access) and record exact evidence. Do not mark 100% until each passes.
 
 Signed: Taktak.
+
+
+## Reprise Taktak — audit de vérification seulement — 2026-12-05 (Québec) / 2026-12-06 UTC
+
+- Périmètre : aucun développement ni changement de configuration. Dépôt demandé `compassion-connect` comparé au dépôt actif `revers-canada-hope`, puis lecture des handoffs, du journal, des PR/issues et des notes Drive identifiées.
+- `takatakca/compassion-connect` : dépôt privé, branche `main`, dernier push observé le 2026-10-16; aucun PR retourné; issue #1 « Valider en production le correctif Stripe » fermée avec statut GitHub « Not planned ». Son propre `WORKLOG.md` s'arrête au 2026-10-16. Il s'agit de l'ancien dépôt REVERS, pas de la source active.
+- `takatakca/revers-canada-hope` : dépôt actif, branche `main`; HEAD vérifié `6cd57aed601665024a3c40394216daad94fbffa1` (commit documentaire SMTP-only). 10 PR historiques retournées, toutes fermées; issue #2 de blocage accès production fermée le 2026-11-29 avec statut « Not planned » — cette fermeture ne prouve pas que les accès ou services sont opérationnels.
+- CI : `REVERS CI` run [47603214682](https://github.com/takatakca/revers-canada-hope/actions/runs/47603214682) SUCCESS pour le SHA exact `6cd57aed601665024a3c40394216daad94fbffa1`.
+- Vérification Coolify : [run 47603738810](https://github.com/takatakca/revers-canada-hope/actions/runs/47603738810) FAILURE. Le job a interrogé l'origine de preview Coolify (sslip.io) pendant 60 tentatives / 15 minutes; aucune réponse de santé contenant le SHA attendu n'a été obtenue. Cela ne prouve pas à lui seul l'état du domaine de production, mais ne certifie pas le déploiement Coolify du SHA courant.
+- Production : une tentative directe de résolution DNS depuis cet environnement a échoué pour `reverscanada.ca`; le navigateur web n'a pas pu accéder aux endpoints. Dernière preuve datée dans le MAIN FILE Drive (2026-11-04) : `/healthz` rapportait `91c6618`, tandis que `/readyz` était HTTP 503. Le fichier Drive a été modifié le 2026-11-22, sans preuve consultée de complétion des actions REVERS O-09/O-11. Le SHA actuellement servi et la readiness de production restent NON VÉRIFIÉS.
+- Dépendances documentées encore à prouver : clés runtime Coolify O-09, webhook Stripe O-10, migrations propres à REVERS O-11 (après lecture de l'historique), secrets/variable GitHub O-12, readiness C-09, puis smoke fonctionnel C-08. Aucun secret n'a été lu ou changé; aucune migration, requête à une base, transaction Stripe, livraison SMTP ou message externe n'a été exécuté. Aucun achat/abonnement. Aucun MongoDB.
+- Résultat : audit source/CI réussi; déploiement Coolify non certifié; production et intégrations réelles non certifiées. Ne pas annoncer « LIVE » ou « 100 % » avant preuve du SHA exact, `/readyz` HTTP 200 et vérifications fonctionnelles autorisées.
+
+— Taktak
