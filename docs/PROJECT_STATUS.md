@@ -149,3 +149,12 @@ Signed: Taktak.
 - Résultat : audit source/CI réussi; déploiement Coolify non certifié; production et intégrations réelles non certifiées. Ne pas annoncer « LIVE » ou « 100 % » avant preuve du SHA exact, `/readyz` HTTP 200 et vérifications fonctionnelles autorisées.
 
 — Taktak
+
+
+## Écarts d'architecture vérifiés — audit de reprise 2026-12-05
+
+- **Base de données :** le code et le `package.json` de `revers-canada-hope` utilisent `@supabase/supabase-js`; les handlers contact/infolettre écrivent dans les tables Supabase. Cela indique une dépendance à Supabase (PostgreSQL géré), et ne démontre pas le PostgreSQL auto-hébergé sur Coolify exigé par les règles permanentes de la mission. Aucun changement de base n'a été tenté. Écart à résoudre/faire confirmer par le propriétaire avant de déclarer la conformité d'architecture.
+- **Courriels :** les handlers examinés pour contact et infolettre enregistrent les données, mais ne démontrent pas d'envoi de courriel. Aucun transport SMTP ni dépendance SMTP n'a été identifié dans le `package.json` et les fichiers examinés. Le libellé SMTP-only ajouté à la documentation n'est donc pas une preuve d'implémentation ou de livraison SMTP. Aucun courriel n'a été envoyé.
+- Portée limitée : revue statique ciblée des fichiers `src/lib/contactService.ts`, `src/lib/newsletterService.ts`, `src/lib/newsletter.functions.ts`, `src/routes/api/contact.ts` et `package.json` sur le SHA applicatif `6cd57ae`. Ce n'est pas un audit exhaustif de tous les chemins d'envoi ni un test de production.
+
+— Taktak
