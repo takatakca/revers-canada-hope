@@ -118,6 +118,13 @@ export const Route = createFileRoute("/api/contact")({
           );
         }
 
+        try {
+          const { notifyNewContact } = await import("@/lib/mail/smtp.server");
+          await notifyNewContact();
+        } catch {
+          console.error("[contact] SMTP notification failed");
+        }
+
         return Response.json({
           ok: true,
           saved: true,
