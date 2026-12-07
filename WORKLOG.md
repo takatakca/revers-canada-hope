@@ -1,3 +1,5 @@
+2026-12-07 14:59 HNE — CI 47903787168 sur 8885488 (feat/smtp-server-only) SUCCESS, 23/23, SMTP simulé ok 11, typecheck/lint/build/output PASS; startup_failure précédent non reproduit, cause inconnue. PostgreSQL rétention après panne SMTP et HMAC validation spécifique restent à certifier. healthz/readyz inaccessibles via outil web, LIVE non certifié. Benchmark proposé CHIP https://www.homeequitybank.ca/products/chip-reverse-mortgage/ : estimation, admissibilité, calculateur, projection, accompagnement; confirmer pertinence sectorielle avant implémentation, aucune promesse financière copiée. Loi 25 et FR/EN/ES, popup sans rabais inventé, aide mobile restent à certifier. Aucun merge/deploy/envoi réel.
+
 2026-12-07 14:40 HNE — SMTP REVERS, branche feat/smtp-server-only. CI bb02fb8 PASS 47885757543; ce09266 ajoute test SMTP simulé, CI 47894974433 lint six erreurs Prettier, typecheck PASS, tests/build ignorés. Correctif 59f9d01; CI 47900318076 startup_failure sans job. Relancer CI; tests SMTP, conservation PostgreSQL, HMAC, Loi 25 et LIVE non certifiés. Aucun merge/deploy/envoi réel.
 
 ADDENDUM — 2026-12-07 13:01 HNE — REVERS CANADA SMTP
