@@ -1,3 +1,5 @@
+2026-12-07 14:40 HNE — SMTP REVERS, branche feat/smtp-server-only. CI bb02fb8 PASS 47885757543; ce09266 ajoute test SMTP simulé, CI 47894974433 lint six erreurs Prettier, typecheck PASS, tests/build ignorés. Correctif 59f9d01; CI 47900318076 startup_failure sans job. Relancer CI; tests SMTP, conservation PostgreSQL, HMAC, Loi 25 et LIVE non certifiés. Aucun merge/deploy/envoi réel.
+
 ADDENDUM — 2026-12-07 13:01 HNE — REVERS CANADA SMTP
 Branche feat/smtp-server-only : workflow 811df75, réparation 47882047395 SUCCESS (lockfile, npm ci, typecheck, build, tests existants). Lockfile relu : nodemailer 7.0.13 et @types/nodemailer 7.0.12. CI parallèle 47882047124 FAILURE sur commit initial. Tests SMTP simulés spécifiques et CI du SHA final encore à certifier. Aucun merge, déploiement, secret ou courriel réel. LIVE non certifié; O-09/O-11 puis C-09/C-08 restent requis.
 
