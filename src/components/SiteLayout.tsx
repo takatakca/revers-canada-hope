@@ -6,6 +6,7 @@ import { LangProvider } from "@/i18n/LangContext";
 import { AppAndPartners } from "./PlatformExtras";
 import { CookieConsent } from "./CookieConsent";
 import { HelpBubble } from "./HelpBubble";
+import { WelcomeSignupPopup } from "./WelcomeSignupPopup";
 
 function Shell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -19,6 +20,7 @@ function Shell({ children }: { children: ReactNode }) {
       <SiteFooter />
       <CookieConsent />
       <HelpBubble />
+      <WelcomeSignupPopup />
     </div>
   );
 }
