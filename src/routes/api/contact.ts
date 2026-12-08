@@ -19,6 +19,7 @@ const InputSchema = z.object({
   message: z.string().max(FIELD_LIMITS.message),
   website: z.string().max(200).optional().default(""),
   lang: z.enum(["fr", "en"]).optional().default("fr"),
+  submissionKey: z.string().uuid(),
 });
 
 export const Route = createFileRoute("/api/contact")({
@@ -82,11 +83,26 @@ export const Route = createFileRoute("/api/contact")({
             message,
             language: input.lang,
             source: "REVERS_CANADA_GAR",
+            submission_key: input.submissionKey,
             user_agent: request.headers.get("user-agent")?.slice(0, 500) ?? null,
           })
           .select("id, created_at")
           .single();
 
+        if (error?.code === "23505") {
+          const { data: existing, error: lookupError } = await supabaseAdmin
+            .from("contacts")
+            .select("id, created_at")
+            .eq("source", "REVERS_CANADA_GAR")
+            .eq("submission_key", input.submissionKey)
+            .maybeSingle();
+          if (lookupError || !existing) {
+            return Response.json({ ok: false, error: "save_failed" }, { status: 503 });
+          }
+          // A retry of the same submission returns the existing record and never
+          // repeats outbox/SMTP side effects. A deliberate new submission has a new UUID.
+          return Response.json({ ok: true, saved: true, idempotent: true, eventQueued: false });
+        }
         if (error || !contact) {
           return Response.json(
             { ok: false, error: "save_failed" },
