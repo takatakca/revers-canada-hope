@@ -18,7 +18,7 @@ const InputSchema = z.object({
   subject: z.string().max(FIELD_LIMITS.subject).optional().default(""),
   message: z.string().max(FIELD_LIMITS.message),
   website: z.string().max(200).optional().default(""),
-  lang: z.enum(["fr", "en"]).optional().default("fr"),
+  lang: z.enum(["fr", "en", "es"]).optional().default("fr"),
   submissionKey: z.string().uuid(),
 });
 
