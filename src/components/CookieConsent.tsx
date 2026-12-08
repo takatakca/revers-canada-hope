@@ -44,7 +44,7 @@ export function CookieConsent() {
     lang === "fr"
       ? {
           title: "Votre vie privée compte",
-          body: "Le stockage nécessaire sert au fonctionnement du site et au mémorisation de votre langue. Aucun outil analytique ou publicitaire facultatif n'est chargé avant votre choix.",
+          body: "Le stockage nécessaire sert au fonctionnement du site et à mémoriser votre langue. Aucun outil analytique ou publicitaire facultatif n'est chargé avant votre choix.",
           reject: "Refuser les options",
           accept: "Accepter les options",
           settings: "Paramètres des témoins",
