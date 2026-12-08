@@ -110,13 +110,18 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-4 whitespace-nowrap 2xl:gap-5">
-          <button
-            onClick={() => setLang(lang === "fr" ? "en" : "fr")}
-            className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/60 transition hover:text-white"
-            aria-label="Toggle language"
+          <label className="sr-only" htmlFor="site-language">Language / Langue / Idioma</label>
+          <select
+            id="site-language"
+            value={lang}
+            onChange={(event) => setLang(event.target.value as "fr" | "en" | "es")}
+            className="w-[4.5rem] bg-transparent text-[12px] font-semibold uppercase tracking-[0.12em] text-white outline-offset-4"
+            aria-label="Language / Langue / Idioma"
           >
-            {lang === "fr" ? "FR / en" : "fr / EN"}
-          </button>
+            <option value="fr" className="bg-ink text-white">FR</option>
+            <option value="en" className="bg-ink text-white">EN</option>
+            <option value="es" className="bg-ink text-white">ES</option>
+          </select>
           <Link
             to="/contact"
             className="hidden text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70 transition hover:text-white md:inline"
