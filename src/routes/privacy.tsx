@@ -100,9 +100,11 @@ function FrContent() {
       </Block>
       <Block title="Stockage local temporaire">
         <p>
-          Le stockage local (localStorage) est utilisé pour conserver temporairement vos choix
-          (langue et anciens choix). Les nouvelles demandes de don et d'infolettre exigent une confirmation du serveur. Vous pouvez l'effacer à tout
-          moment dans les paramètres de votre navigateur.
+          Le stockage local (localStorage) mémorise la langue, le choix de témoins et la fermeture du
+          message de bienvenue. Pour éviter les doublons de formulaire, le stockage de session conserve
+          uniquement un UUID et une empreinte SHA-256 du contenu soumis; le contenu du formulaire n'est
+          pas enregistré dans ce stockage. Les demandes de don et d'infolettre sont confirmées par le
+          serveur. Vous pouvez effacer ces choix dans les paramètres de votre navigateur.
         </p>
       </Block>
       <Block title="Sécurité">
@@ -187,6 +189,9 @@ function EsContent() {
       <Block title="Sus derechos">
         <p>Puede solicitar acceso a su información personal, su corrección o eliminación, y retirar un consentimiento otorgado. En el formulario de contacto, seleccione «Acceso, corrección, eliminación o retirada del consentimiento». Verificaremos su identidad antes de tramitar la solicitud. No incluya expedientes familiares, documentos judiciales ni información sensible sobre niños en el formulario.</p>
       </Block>
+      <Block title="Almacenamiento local y de sesión">
+        <p>El almacenamiento local recuerda el idioma, la preferencia de cookies y el cierre del mensaje de bienvenida. Para evitar solicitudes de contacto duplicadas, el almacenamiento de sesión conserva únicamente un UUID y una huella SHA-256 del contenido enviado; el contenido del formulario no se guarda allí.</p>
+      </Block>
       <Block title="Conservación">
         <p>La información se conserva durante el tiempo necesario para las finalidades declaradas y las obligaciones legales aplicables. Los plazos exactos por categoría deben confirmarse en el calendario de conservación de REVERS CANADA.</p>
       </Block>
@@ -243,8 +248,10 @@ function EnContent() {
       </Block>
       <Block title="Temporary local storage">
         <p>
-          localStorage is used to temporarily keep your choices (language, donation intents,
-          earlier choices). New donation and newsletter requests must be confirmed by the server. You can clear it in your browser settings.
+          localStorage remembers your language, cookie choice and welcome-popup dismissal. To prevent
+          duplicate contact submissions, session storage keeps only a UUID and a SHA-256 fingerprint
+          of the submitted content; the form content itself is not stored there. Donation and newsletter
+          requests are confirmed by the server. You can clear these choices in your browser settings.
         </p>
       </Block>
       <Block title="Security">
