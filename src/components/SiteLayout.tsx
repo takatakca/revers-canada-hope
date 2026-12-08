@@ -5,6 +5,7 @@ import { SiteFooter } from "./SiteFooter";
 import { LangProvider } from "@/i18n/LangContext";
 import { AppAndPartners } from "./PlatformExtras";
 import { CookieConsent } from "./CookieConsent";
+import { HelpBubble } from "./HelpBubble";
 
 function Shell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -17,6 +18,7 @@ function Shell({ children }: { children: ReactNode }) {
       <AppAndPartners />
       <SiteFooter />
       <CookieConsent />
+      <HelpBubble />
     </div>
   );
 }
