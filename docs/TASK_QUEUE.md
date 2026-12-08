@@ -80,3 +80,6 @@ Signed: Taktak.
 | P1 | Welcome popup | Source added; discount amount absent from project notes | Owner must provide amount/terms; verify authoritative existing-client recognition before claiming suppression guarantee |
 | P1 | Help bubble and mobile overlap | Source added; real-device QA pending | Verify bottom-right placement and automatic hiding near call/submit/primary actions on mobile |
 | P2 | Direct competitor benchmark | CHIP official site reviewed; not a direct competitor to community family support | Confirm actual REVERS business model before product comparison or adopting lending features |
+
+
+2026-12-08 PR #11 opened as DRAFT (https://github.com/takatakca/revers-canada-hope/pull/11), base main 8277e529, head feat/smtp-server-only d3d37e7. Not merged. REVERS CI 48011892138 queued; PostgreSQL integration 48011892150 pending. Tests strengthened to mock the actual Nodemailer transport in both contact and newsletter paths; do not reuse the earlier 4/4 result as certification of this newer test revision.
