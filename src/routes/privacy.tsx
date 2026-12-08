@@ -153,45 +153,6 @@ function FrContent() {
           doivent être confirmées dans le calendrier de conservation de REVERS CANADA.
         </p>
       </Block>
-      <Block title="Purposes of processing">
-        <p>
-          Contact details are used to answer your request, route it to the appropriate service and
-          provide the follow-up you requested. Newsletter details are used only for communications
-          you consented to. Donation details are used to record and process your donation intent and
-          associated payment.
-        </p>
-      </Block>
-      <Block title="Cookies, local storage and tracking">
-        <p>
-          The site uses strictly necessary local storage to remember your language choice and
-          consent preference. No optional analytics or advertising tool is currently enabled.
-          Optional tools must not load before you consent. You can reject optional tools or withdraw
-          consent at any time using the Cookie settings control at the bottom of the page.
-        </p>
-      </Block>
-      <Block title="Privacy officer">
-        <p>
-          Pierre Lévesque, President of REVERS CANADA, is responsible for the protection of
-          personal information. Contact him through the contact form or at 514-825-2825, 5505 Rue
-          Irwin, LaSalle, QC H8N 1A1, Canada.
-        </p>
-      </Block>
-      <Block title="Your rights and how to exercise them">
-        <p>
-          You may request access to your personal information, correction or deletion, and withdraw
-          consent you previously gave. On the contact form, select “Access, correction, deletion or
-          consent withdrawal”. We will verify your identity before processing the request. Do not
-          include family case files, court documents or sensitive information about a child in the
-          form.
-        </p>
-      </Block>
-      <Block title="Retention">
-        <p>
-          Information is retained only as long as needed for the stated purposes and applicable
-          legal obligations. Exact periods for each record category must be confirmed in REVERS
-          CANADA's retention schedule.
-        </p>
-      </Block>
       <Block title="Contact">
         <p>
           REVERS CANADA<br />
@@ -290,6 +251,45 @@ function EnContent() {
         <p>
           We apply reasonable measures to protect the information entrusted to us. However, no
           internet transmission method is 100% secure.
+        </p>
+      </Block>
+      <Block title="Purposes of processing">
+        <p>
+          Contact details are used to answer your request, route it to the appropriate service and
+          provide the follow-up you requested. Newsletter details are used only for communications
+          you consented to. Donation details are used to record and process your donation intent and
+          associated payment.
+        </p>
+      </Block>
+      <Block title="Cookies, local storage and tracking">
+        <p>
+          The site uses strictly necessary local storage to remember your language choice and
+          consent preference. No optional analytics or advertising tool is currently enabled.
+          Optional tools must not load before you consent. You can reject optional tools or withdraw
+          consent at any time using the Cookie settings control at the bottom of the page.
+        </p>
+      </Block>
+      <Block title="Privacy officer">
+        <p>
+          Pierre Lévesque, President of REVERS CANADA, is responsible for the protection of
+          personal information. Contact him through the contact form or at 514-825-2825, 5505 Rue
+          Irwin, LaSalle, QC H8N 1A1, Canada.
+        </p>
+      </Block>
+      <Block title="Your rights and how to exercise them">
+        <p>
+          You may request access to your personal information, correction or deletion, and withdraw
+          consent you previously gave. On the contact form, select “Access, correction, deletion or
+          consent withdrawal”. We will verify your identity before processing the request. Do not
+          include family case files, court documents or sensitive information about a child in the
+          form.
+        </p>
+      </Block>
+      <Block title="Retention">
+        <p>
+          Information is retained only as long as needed for the stated purposes and applicable
+          legal obligations. Exact periods for each record category must be confirmed in REVERS
+          CANADA's retention schedule.
         </p>
       </Block>
       <Block title="Contact">
