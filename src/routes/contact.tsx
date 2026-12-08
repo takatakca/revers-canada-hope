@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { prepareContactSubmission } from "@/lib/contactService";
+import { clearContactSubmissionKey, getContactSubmissionKey } from "@/lib/contact-idempotency";
 import { FIELD_LIMITS } from "@/lib/validation";
 
 const supportTopics = [
@@ -56,7 +57,8 @@ function ContactPage() {
     if (submitting) return;
     setSubmitting(true);
     try {
-      const result = await prepareContactSubmission({ ...form, lang });
+      const submissionKey = await getContactSubmissionKey({ ...form, lang });
+      const result = await prepareContactSubmission({ ...form, lang, submissionKey });
       if (!result.ok) {
         toast.error(result.errors?.includes("backend_unavailable") ? t.contact.unavailable : t.contact.missing);
         return;
@@ -67,6 +69,7 @@ function ContactPage() {
         toast.error(t.contact.unavailable);
         return;
       }
+      clearContactSubmissionKey(submissionKey);
       setForm({ name: "", email: "", phone: "", subject: "", message: "", website: "" });
     } catch {
       toast.error(t.contact.unavailable);
