@@ -17,6 +17,7 @@ const supportTopics = [
   { value: "Emploi et numérique", fr: "Emploi, formation et numérique", en: "Employment, training and digital skills", es: "Empleo, formación y competencias digitales" },
   { value: "Sports et loisirs", fr: "Sports et activités père-enfant", en: "Father-child sports and activities", es: "Deportes y actividades entre padres e hijos" },
   { value: "Bénévolat et partenariat", fr: "Bénévolat ou partenariat", en: "Volunteering or partnership", es: "Voluntariado o colaboración" },
+  { value: "Demande relative aux renseignements personnels", fr: "Accès, rectification, suppression ou retrait du consentement", en: "Access, correction, deletion or consent withdrawal", es: "Acceso, corrección, eliminación o retirada del consentimiento" },
   { value: "Autre", fr: "Autre demande", en: "Other request", es: "Otra solicitud" },
 ];
 
