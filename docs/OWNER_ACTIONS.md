@@ -74,3 +74,7 @@ Updated 2026-10-29. Hands-on checklist for the hosting move (MochaHost → Cooli
 - docs/OWNER_ACTIONS.md in each repo and this main file
 
 When you finish an OWNER item, tell the agent its number (for example “O-02 done”); the agent then does the CLAUDE items waiting on it and updates this file.
+
+### O-11 addendum — 2026-12-08
+- New REVERS-only migration prepared on feat/smtp-server-only: 20261208010000_contact_submission_key.sql (adds nullable UUID contacts.submission_key and unique constraint on (source, submission_key)). It passed against isolated PostgreSQL 17 in GitHub Actions, but has NOT been applied to the operational database.
+- Before applying: restore access to the exact REVERS Supabase project cmcbsbjxrrwtmxvcsbsg, inspect migration history, confirm no equivalent constraint exists, and apply only if missing. Never use a different TAKATAK Supabase project.

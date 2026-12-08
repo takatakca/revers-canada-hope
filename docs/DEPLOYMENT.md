@@ -147,3 +147,11 @@ The step-by-step owner actions for the Coolify release (keys, webhook events, mi
 - Next safe sequence: owner completes O-09 and O-11 manually in the correct services; then run C-09 against the public production domain and prove exact `/healthz.release` plus `/readyz` HTTP 200; only then owner completes O-12. After that, run the full C-08 production smoke suite (forms, SMTP-only delivery, Stripe signed events, TAKATAK exchange/outbox, restricted support access) and record exact evidence. Do not mark 100% until each passes.
 
 Signed: Taktak.
+
+## Current release gate — 2026-12-08
+
+- Latest working branch: feat/smtp-server-only (not deployed); production auto-deploy remains tied to main. Main SHA 8277e52983da022872666afa3e62d5c6d6629e1e; no merge/deployment performed.
+- Contact submission idempotency migration 20261208010000_contact_submission_key.sql and UI/API wiring are committed on the feature branch. Migration is tested only in an isolated PostgreSQL 17 GitHub Actions service. It is not applied to production.
+- Production Supabase project cmcbsbjxrrwtmxvcsbsg was not present in the connected Supabase project list. Do not target another project. Owner must restore the correct project access and complete O-09/O-11 before readiness can pass.
+- Latest CI and PostgreSQL integration runs for the current branch head are queued/pending; no release certification until completed. /healthz and /readyz remain not live-certified.
+- No SMTP credentials were configured or read; no real email sent. No deployment or merge.

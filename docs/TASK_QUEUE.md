@@ -67,3 +67,16 @@ Deployment safety added: **reject stale CI builds** whose SHA does not equal cur
 Do not treat a successful CI run or a healthy `/healthz` alone as proof that database readiness, payments, email or TAKATAK integrations work. The 2026-11-04 Drive record reports `/readyz` 503. Current live status remains unverified until a fresh check passes.
 
 Signed: Taktak.
+
+## Current work batch — 2026-12-08 (feature branch only)
+
+| Priority | Task | State | Evidence / acceptance |
+| --- | --- | --- | --- |
+| P0 | Contact submission idempotency | Implemented on feat/smtp-server-only; operational migration pending | UI stores UUID + SHA-256 fingerprint only; API stores key and returns existing row on retry; migration tested in isolated PostgreSQL 17 |
+| P0 | PostgreSQL SMTP-failure retention and HMAC unsubscribe | Initial isolated run 48008783282 passed 4/4; strengthened SMTP-module test rerun pending | Latest current-head workflow 48011233333 must finish; verify exact 4 tests, 0 skipped |
+| P0 | Production Supabase migration | Blocked: correct project ref absent from connected Supabase list; owner access required | Apply only missing REVERS migration after migration-history inspection; do not target other project |
+| P0 | Production health/readiness and Coolify | Blocked by O-09/O-11; /healthz and /readyz not reachable via current web probe | Exact /healthz.release equals validated main SHA and /readyz HTTP 200 after owner actions |
+| P1 | FR/EN/ES essentials, cookie consent and privacy officer | Source changes committed; legal and browser QA pending | Verify language selection, persisted preference, no optional tracking before consent, rights requests and retention schedule |
+| P1 | Welcome popup | Source added; discount amount absent from project notes | Owner must provide amount/terms; verify authoritative existing-client recognition before claiming suppression guarantee |
+| P1 | Help bubble and mobile overlap | Source added; real-device QA pending | Verify bottom-right placement and automatic hiding near call/submit/primary actions on mobile |
+| P2 | Direct competitor benchmark | CHIP official site reviewed; not a direct competitor to community family support | Confirm actual REVERS business model before product comparison or adopting lending features |
