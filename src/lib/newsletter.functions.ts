@@ -4,7 +4,7 @@ import { FIELD_LIMITS, sanitizeText, validateEmail } from "./validation";
 
 const NewsletterInput = z.object({
   email: z.string().min(1).max(FIELD_LIMITS.email),
-  lang: z.enum(["fr", "en"]),
+  lang: z.enum(["fr", "en", "es"]),
   consent: z.literal(true),
 });
 
@@ -53,8 +53,8 @@ export const submitNewsletterSignup = createServerFn({ method: "POST" })
           const token = createUnsubscribeToken(subscriber.id, process.env.REVERS_NEWSLETTER_UNSUBSCRIBE_SECRET ?? "");
           const link = "https://reverscanada.ca/newsletter/unsubscribe?token=" + encodeURIComponent(token);
           await sendSmtpMessage(email,
-            data.lang === "fr" ? "REVERS CANADA — Inscription à l’infolettre" : "REVERS CANADA — Newsletter subscription",
-            (data.lang === "fr" ? "Votre inscription est enregistrée. Désinscription : " : "Your subscription is saved. Unsubscribe: ") + link);
+            data.lang === "fr" ? "REVERS CANADA — Inscription à l’infolettre" : data.lang === "es" ? "REVERS CANADA — Suscripción al boletín" : "REVERS CANADA — Newsletter subscription",
+            (data.lang === "fr" ? "Votre inscription est enregistrée. Désinscription : " : data.lang === "es" ? "Su suscripción está registrada. Para darse de baja: " : "Your subscription is saved. Unsubscribe: ") + link);
         }
       } catch {
         console.error("[newsletter] SMTP notification failed");
