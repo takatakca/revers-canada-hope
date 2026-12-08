@@ -1,0 +1,78 @@
+name: REVERS PostgreSQL integration
+
+on:
+  push:
+    branches: [feat/smtp-server-only]
+  pull_request:
+    branches: [feat/smtp-server-only]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: revers-postgres-integration-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  postgres-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: revers_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: revers-ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d revers_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      PGDATABASE: revers_test
+      PGUSER: postgres
+      PGPASSWORD: revers-ci-only-password
+      PGSSLMODE: disable
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Create Supabase-compatible test roles
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -c "CREATE ROLE anon NOLOGIN;"
+          psql -X -v ON_ERROR_STOP=1 -c "CREATE ROLE authenticated NOLOGIN;"
+          psql -X -v ON_ERROR_STOP=1 -c "CREATE ROLE service_role NOLOGIN;"
+
+      - name: Apply base contact/newsletter schema to isolated PostgreSQL
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20260603211130_0eb51650-f0ad-4c14-8ee0-f77d84efae21.sql
+
+      - name: Apply contact idempotency migration to isolated PostgreSQL
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261208010000_contact_submission_key.sql
+
+      - name: Verify schema constraints
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -c "SELECT conname FROM pg_constraint WHERE conrelid='public.contacts'::regclass AND conname='contacts_source_submission_key_unique';"
+          psql -X -v ON_ERROR_STOP=1 -c "SELECT column_name, data_type FROM information_schema.columns WHERE table_schema='public' AND table_name='contacts' AND column_name='submission_key';"
+
+      - name: Run real PostgreSQL retention and unsubscribe tests
+        run: node --experimental-strip-types --test tests/postgres-retention.test.mjs
