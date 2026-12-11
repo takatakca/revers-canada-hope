@@ -155,3 +155,16 @@ Signed: Taktak.
 - Production Supabase project cmcbsbjxrrwtmxvcsbsg was not present in the connected Supabase project list. Do not target another project. Owner must restore the correct project access and complete O-09/O-11 before readiness can pass.
 - Latest CI and PostgreSQL integration runs for the current branch head are queued/pending; no release certification until completed. /healthz and /readyz remain not live-certified.
 - No SMTP credentials were configured or read; no real email sent. No deployment or merge.
+
+
+## Current release certification — 2026-12-11
+
+- Main baseline at this audit: 8277e52983da022872666afa3e62d5c6d6629e1e. The application changes in PR #11 and resource-directory changes in PR #12 are on feature branches and remain unmerged. No production deployment was triggered or performed from this session.
+- PR #11 current head e0a8d60d7aafd9685d6e25ff239ab373fb54be9e: [REVERS CI 48802830633](https://github.com/takatakca/revers-canada-hope/actions/runs/48802830633) and [PostgreSQL integration 48802830629](https://github.com/takatakca/revers-canada-hope/actions/runs/48802830629) both SUCCESS.
+- PR #12 head 8a93eb985bb7cdef754fc4a9bb6dcd7019d9c2b4: [REVERS CI 48801538896](https://github.com/takatakca/revers-canada-hope/actions/runs/48801538896) SUCCESS.
+- Live DNS failed to resolve reverscanada.ca in this session. No HTTP response could be obtained from the root, /healthz or /readyz; the current production release and readiness are not certified. Historical project/Drive evidence from 2026-11-04 says /healthz release 91c6618 and /readyz HTTP 503.
+- Coolify runtime settings (O-09), Stripe webhook settings (O-10), REVERS-only database migration review/application (O-11), and GitHub outbox worker settings (O-12) remain owner-managed prerequisites. Check the correct operational database ref cmcbsbjxrrwtmxvcsbsg; do not substitute another project.
+- A green GitHub Actions build does not deploy a feature branch or certify the production website. SMTP transport tests use mocked failures; no production email was sent. Stripe, TAKATAK, support authorization and full production flows remain unverified.
+
+Release gate remains closed until owner configuration, exact SHA health proof, /readyz HTTP 200, and authorized end-to-end integration tests pass. Do not dispatch deployment or merge these PRs without Matt's decision.
+
