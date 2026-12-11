@@ -254,3 +254,33 @@ Signed: Taktak.
 
 
 2026-12-08 PR #11 opened as DRAFT (https://github.com/takatakca/revers-canada-hope/pull/11), base main 8277e529, head feat/smtp-server-only d3d37e7. Not merged. REVERS CI 48011892138 queued; PostgreSQL integration 48011892150 pending. Tests strengthened to mock the actual Nodemailer transport in both contact and newsletter paths; do not reuse the earlier 4/4 result as certification of this newer test revision.
+
+
+## Current agent handoff — 2026-12-11
+
+Active repository: takatakca/revers-canada-hope.
+
+### Completed source/CI work
+
+- PR [#11](https://github.com/takatakca/revers-canada-hope/pull/11) remains draft/open/unmerged, branch feat/smtp-server-only, head e0a8d60d7aafd9685d6e25ff239ab373fb54be9e.
+- Fixed three-language TypeScript errors by typing newsletter/donation helpers with Lang, passing the selected language through to the server, allowing es in donation server validation and using explicit English fallback for the FR/EN-only homepage editorial copy.
+- Fixed Prettier errors in tests/postgres-retention.test.mjs without applying a repository-wide formatting change.
+- [REVERS CI run 48802830633](https://github.com/takatakca/revers-canada-hope/actions/runs/48802830633) SUCCESS: dependency install, migration verification, TypeScript, lint, Node tests, Nitro build and production artifact validation.
+- [PostgreSQL integration run 48802830629](https://github.com/takatakca/revers-canada-hope/actions/runs/48802830629) SUCCESS: isolated PostgreSQL 17 test role/schema/migration, uniqueness, SMTP failure retention and HMAC unsubscribe.
+- PR [#12](https://github.com/takatakca/revers-canada-hope/pull/12) remains open/unmerged, with verified Montréal resource cards and test assertions. Head 8a93eb985bb7cdef754fc4a9bb6dcd7019d9c2b4; [CI run 48801538896](https://github.com/takatakca/revers-canada-hope/actions/runs/48801538896) SUCCESS.
+
+### Production status and blockers
+
+- Current public DNS could not resolve reverscanada.ca from this session; the site root, /healthz and /readyz were not retrievable. Production release SHA, TLS and readiness remain unverified.
+- The most recent dated project/Drive record (2026-11-04) reported /healthz release 91c6618 and /readyz HTTP 503. This is historical, not fresh proof.
+- O-09 (Coolify runtime settings/secrets), O-10 (Stripe webhook signing secret/events), O-11 (verify/apply only missing REVERS migrations in the exact operational project) and O-12 (worker secret and production URL/origin) remain owner actions.
+- Operational Supabase ref cmcbsbjxrrwtmxvcsbsg was not available in the connected project list. Do not run any REVERS migration on a TAKATAK, ALKAO or FESTI ICE database.
+- SMTP delivery has not been exercised with production credentials. PostgreSQL integration uses isolated test data and a deliberately failing/mocked SMTP transport; it does not send any email.
+- Exact retention period, legal/privacy review, rights-request fulfilment, mobile QA, real Stripe/TAKATAK and restricted-support tests are incomplete.
+
+### Guardrails observed
+
+No email, SMS, customer message, payment, purchase, refund, production database change, production configuration change, DNS change, merge, deployment, reset or destructive action was performed. No secrets were accessed or changed.
+
+Next action: owner completes O-09/O-10/O-11, then verify /healthz.release and /readyz at the real production domain, complete O-12, and run C-08. Review/merge PRs only with Matt's explicit decision. Google Drive MAIN FILE sync remains pending because the Drive connector was disabled/unavailable in this session.
+
