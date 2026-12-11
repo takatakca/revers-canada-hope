@@ -178,3 +178,18 @@ Signed: Taktak.
 
 
 2026-12-08 PR #11 opened as DRAFT (https://github.com/takatakca/revers-canada-hope/pull/11), base main 8277e529, head feat/smtp-server-only d3d37e7. Not merged. REVERS CI 48011892138 queued; PostgreSQL integration 48011892150 pending. Tests strengthened to mock the actual Nodemailer transport in both contact and newsletter paths; do not reuse the earlier 4/4 result as certification of this newer test revision.
+
+
+## Current verification — 2026-12-11
+
+- Active source branch for SMTP/contact/privacy work: feat/smtp-server-only, PR [#11](https://github.com/takatakca/revers-canada-hope/pull/11), draft, not merged. Current head e0a8d60d7aafd9685d6e25ff239ab373fb54be9e.
+- [REVERS CI #187 / run 48802830633](https://github.com/takatakca/revers-canada-hope/actions/runs/48802830633) SUCCESS on the exact current PR #11 head: install, migration verification, TypeScript, lint, Node tests, build, and production-output verification all passed.
+- [PostgreSQL integration #41 / run 48802830629](https://github.com/takatakca/revers-canada-hope/actions/runs/48802830629) SUCCESS on the same SHA: isolated PostgreSQL schema, contact-idempotency migration, constraints, SMTP-failure persistence tests, retry deduplication and HMAC unsubscribe persistence passed.
+- Follow-up repairs: TypeScript now accepts the selected fr | en | es locale for newsletter and donation flows; the donation server schema accepts Spanish; homepage editorial copy remains authored FR/EN and explicitly falls back to English while Spanish is selected. PostgreSQL integration tests were formatted and CI passes.
+- Independent resource directory PR [#12](https://github.com/takatakca/revers-canada-hope/pull/12), branch agent/revers-resource-directory-20261211, adds Maison Oxygène Montréal, Pères Séparés inc. and CooPÈRE Rosemont in FR/EN. [REVERS CI #178 / run 48801538896](https://github.com/takatakca/revers-canada-hope/actions/runs/48801538896) passed. PR #12 remains open and unmerged.
+- Production remains NOT CERTIFIED. DNS resolution for reverscanada.ca failed in web and terminal checks; root, /healthz and /readyz could not be reached. No current production release SHA or readiness HTTP status was observed.
+- Last dated project/Drive evidence (2026-11-04) records /healthz release 91c6618 and /readyz HTTP 503. This historical snapshot must not be presented as current.
+- Owner actions still required: O-09 Coolify runtime configuration; O-10 Stripe webhook signing secret/events; O-11 verify migration history and apply only missing REVERS-specific migrations to the correct operational Supabase project; O-12 configure the outbox worker secret/URL/origin after readiness passes. Correct REVERS Supabase ref cmcbsbjxrrwtmxvcsbsg was not available to this session.
+- No real email was sent; SMTP delivery is not certified by mocked transport-failure tests. No payment, database migration, production configuration, merge or deployment was performed.
+- Google Drive master-note synchronization is still pending: the Drive connector was unavailable/disabled in this session. Do not infer that the Drive MAIN FILE was modified.
+
