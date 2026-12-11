@@ -142,8 +142,8 @@ function ResourcesPage() {
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
                   {lang === "fr"
-                    ? "Soutien téléphonique ou par Zoom, groupes entre pères et accompagnement individuel en contexte de séparation."
-                    : "Phone or Zoom support, peer groups and individual guidance for fathers navigating separation."}
+                    ? "Aide et référence par téléphone ou Zoom, groupes de soutien et rencontres individuelles sur rendez-vous. L'adhésion annuelle affichée est de 40 $; confirmez les modalités directement auprès de l'organisme."
+                    : "Phone or Zoom support, peer groups and individual appointments for fathers navigating separation. A $40 annual membership fee is listed; confirm current terms directly with the organization."}
                 </p>
               </a>
               <a href="https://www.coopere.ca/services/soutien-individuel/" target="_blank" rel="noopener noreferrer"
