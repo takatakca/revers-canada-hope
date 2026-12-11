@@ -45,14 +45,8 @@ function mockSmtpFailure(t) {
 }
 
 function sql(statement) {
-  return execFileSync(
-    "psql",
-    ["-X", "-v", "ON_ERROR_STOP=1", "-A", "-t", "-c", statement],
-    {
-      env: process.env,
-      encoding: "utf8",
-    },
-  ).trim();
+  const args = ["-X", "-v", "ON_ERROR_STOP=1", "-A", "-t", "-c", statement];
+  return execFileSync("psql", args, { env: process.env, encoding: "utf8" }).trim();
 }
 
 test(
