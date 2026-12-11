@@ -83,3 +83,22 @@ Signed: Taktak.
 
 
 2026-12-08 PR #11 opened as DRAFT (https://github.com/takatakca/revers-canada-hope/pull/11), base main 8277e529, head feat/smtp-server-only d3d37e7. Not merged. REVERS CI 48011892138 queued; PostgreSQL integration 48011892150 pending. Tests strengthened to mock the actual Nodemailer transport in both contact and newsletter paths; do not reuse the earlier 4/4 result as certification of this newer test revision.
+
+
+## Current work batch — 2026-12-11
+
+| Priority | Task | State | Evidence / acceptance |
+| --- | --- | --- | --- |
+| P0 | Production DNS and release/readiness certification | blocked: public domain did not resolve in this session | Resolve reverscanada.ca; obtain valid TLS and prove /healthz.release equals the approved production SHA and /readyz returns HTTP 200 |
+| P0 | Coolify runtime configuration (O-09) | owner action required | Confirm correct REVERS Supabase URL/service credentials, TAKATAK service/HMAC/outbox settings, support delegation and Stripe runtime values in Coolify; never commit values |
+| P0 | Stripe webhook (O-10) | owner action required | Configure correct REVERS signing secret and required events; verify signed events with authorized Stripe test-mode setup only |
+| P0 | REVERS-only migration history and database (O-11) | blocked: operational project not connected | Inspect migration history in project cmcbsbjxrrwtmxvcsbsg; apply only missing bridge, recurring-invoice, form-lockdown, support-audit and contact-idempotency migrations; verify RLS and service-role paths |
+| P0 | Worker configuration (O-12) | waits on O-09 and C-09 | Configure matching Coolify/GitHub worker token and production URL; set origin only after production readiness is proven |
+| P0 | Full authorized production smoke (C-08) | blocked on O-09…O-12 | Verify contact/newsletter form persistence, real SMTP only when authorized, Stripe test webhooks, TAKATAK exchange/outbox and private support authorization |
+| P1 | Contact idempotency / SMTP / language PR #11 | source and isolated tests green; draft review pending | PR #11 head e0a8d60d7aafd9685d6e25ff239ab373fb54be9e; CI 48802830633 and PostgreSQL integration 48802830629 both SUCCESS. Remains draft pending Matt's merge/release decision |
+| P1 | Montréal father-support resource directory PR #12 | source and CI green; review pending | PR #12 head 8a93eb985bb7cdef754fc4a9bb6dcd7019d9c2b4; CI 48801538896 SUCCESS; review before any merge |
+| P1 | Spanish homepage editorial content | fallback implemented, full translation not complete | Home hero/editorial copy remains FR/EN; Spanish selection explicitly displays English editorial copy until a reviewed Spanish translation is supplied |
+| P1 | Privacy and operational verification | partial | Owner/legal confirmation of retention schedule, rights-request handling, live mobile accessibility, real SMTP delivery and restricted support access still required |
+
+A successful isolated PostgreSQL job or application build is not evidence of a production database migration, SMTP delivery, payment processing or live site readiness. Do not mark 100% until each corresponding live acceptance criterion has evidence.
+
