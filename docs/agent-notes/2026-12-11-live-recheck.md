@@ -1,3 +1,16 @@
+## Reprise de session — contrôle préalable — 2026-12-11
+
+- Projet repris : `takatakca/revers-canada-hope`.
+- Branche de l'annuaire : `agent/revers-resource-directory-20261211`; PR #12 ouverte/non fusionnée, head observé précédemment `8a93eb985bb7cdef754fc4a9bb6dcd7019d9c2b4`, CI 48801538896 PASS.
+- PR #11 demeure ouverte/en brouillon, non fusionnée; aucune carte nécessitant Matt n'est approuvée ou modifiée dans cette reprise.
+- Aucun issue ouvert n'a été retourné par GitHub pour ce dépôt.
+- Résolution DNS refaite depuis le terminal : `reverscanada.ca` et `www.reverscanada.ca` ne résolvent pas; curl échoue avec `Could not resolve host` pour la racine, `/healthz` et `/readyz`. Vérification navigateur web des mêmes URLs inaccessible également.
+- Vérification manuelle des pages sources officielles : Maison Oxygène Montréal, Pères Séparés inc. et CooPÈRE Rosemont sont accessibles. La page de Pères Séparés affiche une adhésion annuelle de 40 $ (contrôle de transparence à ajouter à la carte).
+- Google Drive a de nouveau été recherché dans les intégrations : `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, non installé. Aucun contournement ou demande de permission n'est tenté.
+- Aucun courriel de session, achat/paiement, secret, migration de production, changement DNS, reset, déconnexion ou traitement de données personnelles n'est effectué.
+
+Signé : ChatGPT GPT-6 — reprise de session, 2026-12-11.
+
 # REVERS CANADA — audit de reprise et annuaire de ressources
 
 **Date :** 2026-12-11 (America/Toronto)  
