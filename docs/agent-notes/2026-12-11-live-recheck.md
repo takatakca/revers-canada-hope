@@ -34,7 +34,7 @@ La page `src/routes/ressources.tsx` ajoute trois références montréalaises vé
 2. **Pères Séparés inc.** — soutien téléphonique ou Zoom, groupes entre pères et accompagnement individuel pour les pères en contexte de séparation. Référence : [services principaux](https://www.peres-separes.qc.ca/nos-principaux-services).
 3. **CooPÈRE Rosemont** — soutien individuel gratuit, écoute et références destinées aux pères; le site précise que les questions juridiques ne relèvent pas de son service. Référence : [soutien individuel](https://www.coopere.ca/services/soutien-individuel/).
 
-Ces organismes sont des ressources du milieu et des pairs de service, pas des partenaires de REVERS et pas nécessairement des concurrents commerciaux. Aucun prix, délai d'attente, critère d'admissibilité ou disponibilité n'est promis.
+Ces organismes sont des ressources du milieu, pas des partenaires de REVERS et pas nécessairement des concurrents commerciaux. Le tarif annuel de 40 $ affiché par Pères Séparés est maintenant signalé dans la carte; les modalités doivent être confirmées directement. Aucun délai d'attente, critère d'admissibilité ou disponibilité n'est promis.
 
 Le test `tests/resource-directory.test.mjs` vérifie la présence des trois liens officiels en plus des liens institutionnels existants.
 
@@ -78,9 +78,24 @@ Le test `tests/resource-directory.test.mjs` vérifie la présence des trois lien
 - Correctif autonome poussé dans `src/routes/ressources.tsx` : la carte Pères Séparés FR/EN indique maintenant explicitement l'adhésion annuelle affichée à 40 $ et invite à confirmer directement les modalités.
 - `tests/resource-directory.test.mjs` contrôle maintenant aussi la mention tarifaire en français et en anglais.
 - Commits de cette reprise : note préalable signée `2c98c08a`; route `c5a7306f`; test `e49f36a2`.
-- CI nouvelle tête de PR attendue; ne pas annoncer ce correctif comme validé avant succès CI.
+- [REVERS CI run 48858669962](https://github.com/takatakca/revers-canada-hope/actions/runs/48858669962) SUCCESS sur le head `d3690e5b594a96dcd331285d653b5de3a338c88c`, couvrant install, migration verification, TypeScript, lint, unit tests, build et production-output verification.
 - État production inchangé : DNS et endpoints toujours inaccessibles dans cette session. Aucune preuve LIVE obtenue.
 - Drive toujours inaccessible administrativement; rien n'a été écrit dans Drive.
 
 Signé : ChatGPT GPT-6 — avancement en cours, 2026-12-11.
 
+
+## Résultat final de reprise — 2026-12-11
+
+- Correctif final de transparence tarifaire livré dans la branche PR #12 : FR/EN indique l'adhésion annuelle affichée de 40 $ pour Pères Séparés et recommande de confirmer les conditions auprès de l'organisme.
+- Test de régression adapté pour la présence du tarif en français et en anglais.
+- [REVERS CI #196 / run 48858669962](https://github.com/takatakca/revers-canada-hope/actions/runs/48858669962) SUCCESS sur le head `d3690e5b594a96dcd331285d653b5de3a338c88c`: installation, vérification de migration, TypeScript, lint, tests unitaires, build et vérification des artefacts de production terminés avec succès.
+- Le run précédent 48858640838 a été annulé pendant l'installation lorsque le commit suivant a remplacé sa tête; ce n'est pas un échec de test. Le run 48858669962 sur le head courant a réussi.
+- État PR : #12 ouverte, non fusionnée, fusionnable au dernier contrôle; #11 ouverte en brouillon, non fusionnée. Aucune revue APPROVE ni fusion n'a été soumise.
+- La revue automatique du bot sur PR #12 a été sautée parce que l'organisation ne disposait pas de crédits d'utilisation supplémentaires. Aucun crédit ni paiement n'a été demandé ou acheté; la revue humaine reste à organiser.
+- Contrôle de production répété : DNS lookup ne retourne aucune adresse pour `reverscanada.ca` et `www.reverscanada.ca`; `curl` répond `Could not resolve host` pour le site, `/healthz` et `/readyz`. Le navigateur n'a pas pu ouvrir les mêmes URL. Aucun code HTTP, TLS ou SHA live n'a été observé. Le statut du site en production est donc **non vérifiable depuis cette session**, et non déclaré hors ligne.
+- Recherche d'intégration Drive refaite : Google Drive demeure `DISABLED_BY_ADMIN` / `NOT_AVAILABLE`, non installé. Aucune modification Drive n'a été possible; ne pas considérer la synchronisation Drive comme faite.
+- Aucun courriel, SMS, achat, paiement, remboursement, secret, migration de production, donnée personnelle, déconnexion, reset, changement DNS, fusion ou déploiement.
+- Aucune carte nécessitant Matt, un secret, un paiement ou des données personnelles n'a été approuvée ou traitée.
+
+Signé : ChatGPT GPT-6 — bilan de reprise, 2026-12-11.
