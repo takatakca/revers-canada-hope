@@ -1,18 +1,19 @@
 import { validateDonationAmount } from "./validation";
 import { createDonationIntent } from "./donation.functions";
+import type { Lang } from "@/i18n/translations";
 
 export type DonationFrequency = "once" | "monthly";
 
 export type DonationInput = {
   amount: number | string;
   frequency: DonationFrequency;
-  lang?: "fr" | "en";
+  lang?: Lang;
 };
 
 export type DonationIntent = {
   amount: number;
   frequency: DonationFrequency;
-  lang: "fr" | "en";
+  lang: Lang;
   source: "REVERS_CANADA_GAR";
   status: "pending_checkout";
   savedAt: string;
@@ -31,7 +32,7 @@ export async function saveDonationIntent(input: DonationInput): Promise<Donation
   const intent: DonationIntent = {
     amount: Number(input.amount),
     frequency: input.frequency,
-    lang: input.lang === "en" ? "en" : "fr",
+    lang: input.lang ?? "fr",
     source: "REVERS_CANADA_GAR",
     status: "pending_checkout",
     savedAt: new Date().toISOString(),
