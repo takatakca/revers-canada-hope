@@ -71,3 +71,16 @@ Le test `tests/resource-directory.test.mjs` vérifie la présence des trois lien
 - Mettre à jour le MAIN FILE Google Drive lorsque l'administrateur aura activé le connecteur Google Drive.
 - Ne pas marquer le projet « TERMINÉ » avant preuve du SHA exact en production, `/readyz` HTTP 200, migrations/RLS correctes, SMTP réel autorisé, parcours TAKATAK et Stripe testés et validation d'accès/support.
 
+
+## Avancement pendant la reprise — 2026-12-11
+
+- Sources vérifiées en navigation : [RVP / Maison Oxygène Montréal](https://rvpaternite.org/services-aux-peres/hebergement-pere-enfant-accueil-telephonique-et-en-personne-aux-hommes-en-difficulte/) confirme l'hébergement père-enfant, l'accompagnement psychosocial, les activités et le suivi externe; [Pères Séparés inc.](https://www.peres-separes.qc.ca/nos-principaux-services) confirme aide/référence téléphone ou Zoom, groupes hebdomadaires, rencontres individuelles sur rendez-vous et adhésion annuelle affichée à 40 $; [CooPÈRE](https://www.coopere.ca/services/soutien-individuel/) confirme le soutien individuel gratuit et précise que les questions juridiques ne sont pas traitées.
+- Correctif autonome poussé dans `src/routes/ressources.tsx` : la carte Pères Séparés FR/EN indique maintenant explicitement l'adhésion annuelle affichée à 40 $ et invite à confirmer directement les modalités.
+- `tests/resource-directory.test.mjs` contrôle maintenant aussi la mention tarifaire en français et en anglais.
+- Commits de cette reprise : note préalable signée `2c98c08a`; route `c5a7306f`; test `e49f36a2`.
+- CI nouvelle tête de PR attendue; ne pas annoncer ce correctif comme validé avant succès CI.
+- État production inchangé : DNS et endpoints toujours inaccessibles dans cette session. Aucune preuve LIVE obtenue.
+- Drive toujours inaccessible administrativement; rien n'a été écrit dans Drive.
+
+Signé : ChatGPT GPT-6 — avancement en cours, 2026-12-11.
+
