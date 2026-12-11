@@ -45,7 +45,8 @@ const pillarSlugs = ["emploi", "numerique", "web", "distance", "ia"] as const;
 
 export function HomePage() {
   const { lang } = useLang();
-  const copy = homeCopy[lang];
+  // The dedicated homepage art direction currently has FR/EN editorial copy; keep ES selection usable with an explicit EN fallback.
+  const copy = homeCopy[lang === "fr" ? "fr" : "en"];
   const [activePillar, setActivePillar] = useState<string>(pillarSlugs[0]);
 
   useEffect(() => {
