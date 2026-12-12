@@ -1,5 +1,14 @@
 # REVERS CANADA — Deployment runbook
 
+## Contrôle d'accès et état DNS — 2026-12-11
+
+- PR #11 source/test head 01cbffe043783cb02e9c2e3b78c538a8683963fa: [REVERS CI 48908047975](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047975) SUCCESS; [PostgreSQL 48908047972](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047972) SUCCESS. Un commit documentaire succède à ce SHA; vérifier ses propres workflows avant d'annoncer ce dernier head comme CI vert.
+- PR #12 exact head d1f3c7068b647c07819ed1336cbc1fe47164ff31: [REVERS CI 48859014935](https://github.com/takatakca/revers-canada-hope/actions/runs/48859014935) SUCCESS.
+- DNS observé dans cette session : ni reverscanada.ca ni www.reverscanada.ca ne donnent de réponse via getent; les demandes HTTPS racine, /healthz, /readyz et www échouent avec curl exit 6 « Could not resolve host ». Ce résultat décrit l'accès depuis le runner, pas un statut autoritatif du site.
+- Pas de réponse HTTP : ne pas déclarer le domaine hors ligne, et ne pas certifier le release SHA, TLS ni /readyz tant qu'une sonde publique indépendante réussie ne le confirme pas.
+- Aucune action de déploiement, DNS, secret, migration de production ou utilisation de Coolify n'a été faite. PR #11 reste draft; PR #12 reste ouverte/non fusionnée.
+- Google Drive indisponible administrativement (DISABLED_BY_ADMIN / NOT_AVAILABLE); la documentation de cette session se trouve dans WORKLOG + handoff GitHub, pas dans Drive.
+
 Production target: `https://reverscanada.ca` (domain confirmed by owner, not live-verified). Hosting architecture from repository: MochaHost cPanel / Passenger Node.js 22, immutable Nitro builds performed by GitHub Actions.
 
 ## Automatic publication

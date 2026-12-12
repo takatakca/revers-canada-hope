@@ -49,3 +49,5 @@
 
 
 | 2026-12-11 | Disclose Pères Séparés' currently published annual membership cost in the resource directory | Families should see material access costs before choosing an external provider | FR and EN resource cards display the annual $40 membership fee and advise direct confirmation; the source/test change passed REVERS CI 48858669962 on implementation SHA d3690e5b |
+
+| 2026-12-11 | Provide complete Spanish editorial content on the homepage | An ES language selection should not silently fall back to English for the largest editorial page | homeCopy.es mirrors the EN structure; route selects the current locale; header controls and image descriptions have Spanish copy; a regression test checks structural parity. Source is still in unmerged PR #11. |

@@ -1,5 +1,18 @@
 # REVERS CANADA — Prioritized task queue
 
+## Reprise du 2026-12-11 — traduction ES et vérification CI
+
+| Priorité | Tâche | État | Critère / preuve |
+| --- | --- | --- | --- |
+| P1 | Traduction espagnole de la page d'accueil | Code et tests terminés sur PR #11; CI vert sur code/test SHA 01cbffe043783cb02e9c2e3b78c538a8683963fa | homeCopy.es complet, mêmes clés que EN, header/CTA/menu/alt texts ES, test homepage-spanish-copy.test.mjs; REVERS CI 48908047975 SUCCESS |
+| P1 | Intégration PostgreSQL isolée de PR #11 | Test complet vert | run 48908047972 SUCCESS; ne prouve pas migration sur la base de production |
+| P1 | Répertoire de ressources PR #12 | Head d1f3c7068b647c07819ed1336cbc1fe47164ff31; CI 48859014935 SUCCESS | PR ouverte/non fusionnée; CI d'implémentation des cartes 48858669962 |
+| P0 | Revalider le head documentaire courant PR #11 | À vérifier après ce commit documentaire | CI exact-head doit finir SUCCESS; aucun démarrage/queue ne vaut validation |
+| P0 | DNS, TLS, /healthz, /readyz, SHA de production | BLOQUÉ / non vérifié | Résolution DNS absente pour apex et www; curl exit 6; aucune preuve LIVE. Ne pas annoncer hors ligne sur la seule base de ce runner |
+| P0 | Accès notes Drive | BLOQUÉ par administrateur | Google Drive DISABLED_BY_ADMIN / NOT_AVAILABLE; ne pas contourner via un autre connecteur |
+
+Les PR #11 et #12 restent ouvertes, sans approbation ni fusion. Aucun déploiement, reset, secret, migration de prod, message/courriel ou paiement. La validation de code ne vaut pas preuve de publication.
+
 | Priority | Task | State | Evidence / acceptance |
 | --- | --- | --- | --- |
 | P0 | Release `main` on Coolify (or configure MochaHost) | domain switched 2026-10-27; server secrets + migrations pending | `reverscanada.ca` serves `2f4754c` from Coolify. Add the runtime secrets listed in `docs/DEPLOYMENT.md`, apply migrations, set `REVERS_COOLIFY_ORIGIN`, prove HTTP-200 `/readyz` |

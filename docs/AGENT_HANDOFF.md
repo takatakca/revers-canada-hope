@@ -1,5 +1,18 @@
 # REVERS CANADA — Canonical agent handoff
 
+## Handoff courant — 2026-12-11 (session espagnole)
+
+**Source:** takatakca/revers-canada-hope, PR #11 feat/smtp-server-only; PR #12 reste indépendante.
+
+- **PR #11 :** ouverte, draft, non fusionnée. Code/test SHA 01cbffe043783cb02e9c2e3b78c538a8683963fa. [REVERS CI 48908047975](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047975) SUCCESS (qualité complète); [PostgreSQL 48908047972](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047972) SUCCESS (base de test isolée). Ne pas confondre avec la base opérationnelle.
+- **Travail ES :** src/content/home.ts possède maintenant homeCopy.es complet avec parité structurelle EN; src/routes/index.tsx sélectionne le locale courant; les textes alt des trois volets sont espagnols; src/components/SiteHeader.tsx traduit l'accès, le menu et le compte TAKATAK; tests/homepage-spanish-copy.test.mjs couvre la parité et les libellés.
+- **PR #12 :** ouverte/non fusionnée, head d1f3c7068b647c07819ed1336cbc1fe47164ff31; [REVERS CI 48859014935](https://github.com/takatakca/revers-canada-hope/actions/runs/48859014935) SUCCESS.
+- **Production :** DNS apex et www non résolus par le runner; racine, /healthz, /readyz échouent en curl 6. Le release SHA, TLS et readiness restent non certifiés. Aucun déploiement effectué.
+- **Drive :** statut officiel DISABLED_BY_ADMIN / NOT_AVAILABLE; consigner les notes seulement dans GitHub jusqu'à activation administrateur.
+- **Restrictions tenues :** aucune approbation, merge, déploiement, reset, modification DNS, migration de production, secret, achat, paiement, courriel/session email ou traitement de données personnelles.
+
+**Prochaine étape autonome :** recontrôler le CI après ce commit documentaire et mettre à jour la description de PR #11 avec les résultats verts du SHA final. Les blocages owner restent Coolify/runtime, Stripe, base REVERS/migrations et worker; ne pas tenter d'accès non autorisé. **NOT LIVE-VERIFIED / NOT 100%.**
+
 **Updated:** 2026-10-15. **Repository:** `takatakca/revers-canada-hope`. **Branch:** `main`.
 **Last completed pushed code commit verified at handoff preparation:** `8165bd3bb4476f70ee28aef6550ea55c66f5a154` (recurring ledger). This handoff commit itself follows that SHA; inspect GitHub `main` for actual latest SHA.
 

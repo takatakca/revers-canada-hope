@@ -1,5 +1,14 @@
 # REVERS CANADA — Project status
 
+## Vérification de reprise — 2026-12-11 (Québec)
+
+- PR #11 est ouverte, en brouillon et non fusionnée. Code/test head validé : 01cbffe043783cb02e9c2e3b78c538a8683963fa. [REVERS CI 48908047975](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047975) **SUCCESS** : installation, migration QA, TypeScript, lint, tests unitaires, build et validation de sortie. [PostgreSQL 48908047972](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047972) **SUCCESS** : schéma isolé, migration d'idempotence, contraintes, conservation après échec SMTP simulé et désinscription HMAC. Un commit documentaire pourra suivre ce SHA; son CI doit être vérifié séparément.
+- PR #12 est ouverte et non fusionnée, head d1f3c7068b647c07819ed1336cbc1fe47164ff31. [REVERS CI 48859014935](https://github.com/takatakca/revers-canada-hope/actions/runs/48859014935) **SUCCESS** pour ce head; le test des cartes de ressources a aussi passé sur l'implémentation d3690e5b via run 48858669962.
+- Traduction espagnole de la page d'accueil réalisée dans la branche PR #11 : objet éditorial homeCopy.es complet et structurellement aligné sur l'anglais, sélection homeCopy[lang], libellés du header, textes alternatifs et test tests/homepage-spanish-copy.test.mjs.
+- DNS : résolution locale absente pour reverscanada.ca et www.reverscanada.ca; appels HTTP à la racine, /healthz et /readyz échouent avant connexion (curl exit 6). Cela ne permet pas de conclure que le site est hors ligne; le SHA servi, TLS et la disponibilité réelle sont **non vérifiés**.
+- Google Drive est DISABLED_BY_ADMIN / NOT_AVAILABLE; aucune écriture Drive possible depuis ce compte. Les notes signées sont consignées dans le WORKLOG et les documents canoniques GitHub.
+- Aucun merge, approbation, déploiement, reset, courriel, secret, migration de production, paiement ou modification DNS n'a été exécuté. Le projet n'est pas déclaré LIVE ni 100 %.
+
 Updated: 2026-10-14. Source: GitHub `takatakca/revers-canada-hope`, default branch `main`.
 
 ## Verified completed
