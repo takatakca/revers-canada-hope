@@ -1,4 +1,28 @@
 # Owner actions — reverscanada.ca
+## Preuve publique — 2026-12-12 (aucun changement propriétaire exécuté)
+
+- Read-only probe 48939113505 : DNS et TLS publics fonctionnent, et /healthz confirme SHA main 8277e52983da022872666afa3e62d5c6d6629e1e. Cependant /readyz HTTP 503 (ok=false).
+- Le code readiness sur main vérifie PUBLIC_SITE_URL, REVERS_SESSION_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, puis SELECT sur contacts. Au moins une condition est en échec; l'endpoint public ne précise pas laquelle.
+- O-09 : propriétaire doit vérifier les quatre variables dans l'environnement Coolify exact et redémarrer l'application après validation.
+- O-11 : propriétaire doit connecter le projet REVERS cmcbsbjxrrwtmxvcsbsg, lire l'historique des migrations, appliquer seulement les manquantes et vérifier le chemin service-role/contacts. Aucune base n'a été touchée.
+- O-12 : log worker 48927953341 montre URL/token vides, donc aucun POST/événement; propriétaire doit synchroniser les deux valeurs entre GitHub Production et Coolify.
+- O-10 : propriétaire doit configurer le signing secret et les événements Stripe; aucun paiement ou webhook n'a été émis.
+- Drive demeure DISABLED_BY_ADMIN / NOT_AVAILABLE.
+
+Aucun changement de secret, migration, achat, email, déploiement, DNS edit, reset, disconnect ou données personnelles effectué.
+## Recontrôle indépendant — 2026-12-12 (aucune action owner exécutée)
+
+- PR #11 toujours OPEN/DRAFT, head f254c73557c7fa92c4e61ab2b6fb22bfa0d95cc1; PR #12 OPEN, head d1f3c7068b647c07819ed1336cbc1fe47164ff31; leurs CI mentionnées dans le handoff sont vertes. Aucune fusion ni revue APPROVE n'a été soumise. O-01 n'a donc pas été exécuté.
+- **O-09** toujours propriétaire : runtime variables/secrets Coolify non vus ni modifiés.
+- **O-10** toujours propriétaire : secret Stripe et événements webhook non vus ni modifiés; aucun paiement ou événement test.
+- **O-11** toujours propriétaire : Supabase operational project `cmcbsbjxrrwtmxvcsbsg` non connecté; historique de migrations non consulté et SQL de production non exécuté.
+- **O-12** toujours propriétaire : le log [worker run 48927953341](https://github.com/takatakca/revers-canada-hope/actions/runs/48927953341) montre SITE_URL et WORKER_TOKEN vides; le run a quitté avant toute requête. Aucun lead/event externe livré.
+- **C-09** en attente : absence de lecture fiable du domaine public et des endpoints. Confirm Coolify 47605476765 du 6 déc. a vérifié l'ancien preview sslip.io, pas le domaine public, et a échoué après 60 tentatives.
+- **Drive** : `DISABLED_BY_ADMIN / NOT_AVAILABLE`; aucune édition Drive ni alternative.
+
+Ne pas changer O-09…O-12 pour DONE sans preuve directe dans les services exacts. Aucun merge, reset, déploiement, paiement, email, déconnexion, secret, modification DNS ou migration n'a été effectué.
+
+
 
 Updated 2026-10-29. Hands-on checklist for the hosting move (MochaHost → Coolify). The main file for all sites is in Google Drive › 00 — Opérations TAKATAK: “2026-10-29 — TAKATAK hosting (MochaHost → Coolify) — MAIN FILE — OWNER and CLAUDE actions”. Item numbers are the same everywhere. This repository is public: no secret values and no hosting-account details are written here, only key names, settings and steps; account-level steps are in the private Drive main file.
 
@@ -74,3 +98,7 @@ Updated 2026-10-29. Hands-on checklist for the hosting move (MochaHost → Cooli
 - docs/OWNER_ACTIONS.md in each repo and this main file
 
 When you finish an OWNER item, tell the agent its number (for example “O-02 done”); the agent then does the CLAUDE items waiting on it and updates this file.
+
+### O-11 addendum — 2026-12-08
+- New REVERS-only migration prepared on feat/smtp-server-only: 20261208010000_contact_submission_key.sql (adds nullable UUID contacts.submission_key and unique constraint on (source, submission_key)). It passed against isolated PostgreSQL 17 in GitHub Actions, but has NOT been applied to the operational database.
+- Before applying: restore access to the exact REVERS Supabase project cmcbsbjxrrwtmxvcsbsg, inspect migration history, confirm no equivalent constraint exists, and apply only if missing. Never use a different TAKATAK Supabase project.

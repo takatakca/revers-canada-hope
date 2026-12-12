@@ -24,6 +24,7 @@ export type Database = {
           name: string
           phone: string | null
           source: string
+          submission_key: string | null
           status: string
           subject: string | null
           user_agent: string | null
@@ -37,6 +38,7 @@ export type Database = {
           name: string
           phone?: string | null
           source?: string
+          submission_key?: string | null
           status?: string
           subject?: string | null
           user_agent?: string | null
@@ -50,6 +52,7 @@ export type Database = {
           name?: string
           phone?: string | null
           source?: string
+          submission_key?: string | null
           status?: string
           subject?: string | null
           user_agent?: string | null

@@ -1,6 +1,6 @@
-export type Lang = "fr" | "en";
+export type Lang = "fr" | "en" | "es";
 
-export const translations = {
+const baseTranslations = {
   fr: {
     nav: {
       home: "Accueil",
@@ -1152,5 +1152,111 @@ export const translations = {
   },
 };
 
-export type Translations = typeof translations.fr;
+export type Translations = typeof baseTranslations.fr;
+
+export const translations: Record<Lang, Translations> = {
+  ...baseTranslations,
+  es: {
+    ...baseTranslations.en,
+    nav: {
+      ...baseTranslations.en.nav,
+      home: "Inicio",
+      about: "Acerca de",
+      mission: "Misión",
+      programs: "Programas",
+      resources: "Recursos",
+      community: "Comunidad",
+      housing: "Vivienda",
+      food: "Ayuda alimentaria",
+      partners: "Socios",
+      international: "Ayuda internacional",
+      donate: "Donar",
+      contact: "Contacto",
+      donateCta: "Donar",
+      start: "Comenzar mi recorrido",
+      pillars: "Los cinco pilares",
+      emploi: "Empleo",
+      numerique: "Competencias digitales",
+      web: "Web",
+      distance: "Trabajo a distancia",
+      ia: "Inteligencia artificial",
+    },
+    brand: {
+      ...baseTranslations.en.brand,
+      org: "REVERS CANADA",
+      program: "RêvPÈRE",
+      programTag: "Empleo. Web. IA. Autonomía.",
+      umbrella: "Un programa de REVERS CANADA",
+    },
+    donate: {
+      ...baseTranslations.en.donate,
+      title: "Hacer una donación",
+      lead: "Su donación apoya los talleres RêvPÈRE, el equipo informático, el acompañamiento individual y nuestros programas de vivienda y alimentación. La confirmación por correo no es un recibo fiscal oficial.",
+      onceT: "Donación única",
+      monthlyT: "Donación mensual",
+      other: "Otro importe",
+      coverFee: "Quiero cubrir la comisión de transacción",
+      donateBtn: "Preparar mi donación",
+      donateBtnSecure: "Hacer mi donación segura",
+      monthlyBtn: "Preparar mi donación mensual",
+      monthlyBtnSecure: "Hacer mi donación mensual segura",
+      preparing: "Preparando el pago seguro…",
+      redirecting: "Redirigiendo al pago seguro…",
+      stripeUnavailable: "El pago seguro no está disponible ahora. Su intención de donación se ha guardado.",
+      verseT: "Su impacto",
+      impactList: [
+        "$25 — materiales para un taller digital",
+        "$50 — una sesión de acompañamiento individual",
+        "$100 — un día completo de formación web o IA",
+        "$250 — equipo informático para una persona participante",
+      ],
+      stripeNote: "Los pagos se procesan de forma segura mediante Stripe. REVERS CANADA no almacena datos de tarjetas bancarias.",
+      intentSaved: (amount: string) => `Gracias. Su intención de donar ${amount} ha sido registrada.`,
+      invalidAmount: "Elija o introduzca un importe superior a 0.",
+      saveUnavailable: "No pudimos guardar su solicitud de donación. No se ha realizado ningún pago.",
+    },
+    contact: {
+      ...baseTranslations.en.contact,
+      title: "Contáctenos",
+      lead: "¿Tiene una pregunta, una propuesta de colaboración o necesita ayuda? Escríbanos.",
+      name: "Nombre completo",
+      email: "Correo electrónico",
+      phone: "Teléfono (opcional)",
+      subject: "Asunto (opcional)",
+      message: "Mensaje",
+      send: "Enviar mi mensaje",
+      sent: "Gracias. Su mensaje ha sido registrado y será revisado por REVERS CANADA.",
+      missing: "Revise los campos obligatorios.",
+      unavailable: "No se pudo guardar la solicitud. Inténtelo de nuevo más tarde.",
+      info: "Información de contacto",
+      address: "REVERS CANADA · 5505 Rue Irwin, LaSalle QC H8N 1A1, Canadá",
+      phoneNum: "514-825-2825",
+      mapsLabel: "Abrir en Google Maps",
+    },
+    footer: {
+      ...baseTranslations.en.footer,
+      tagline: "Trabajo. Web. IA. Autonomía.",
+      newsletter: "Boletín",
+      newsletterD: "Reciba noticias, talleres y solicitudes de donación.",
+      firstName: "Nombre",
+      lastName: "Apellido",
+      emailPh: "Correo electrónico",
+      subscribe: "Suscribirse",
+      newsletterOk: "Gracias. Su solicitud de suscripción al boletín ha sido registrada.",
+      newsletterAlready: "Esta dirección ya está suscrita al boletín.",
+      newsletterErr: "Introduzca un correo válido y acepte la política de privacidad.",
+      newsletterUnavailable: "No pudimos guardar su suscripción. Inténtelo de nuevo más tarde.",
+      newsletterConsent: "Acepto recibir el boletín y he leído la",
+      newsletterPrivacy: "Puede solicitar la baja en cualquier momento.",
+      rights: "Todos los derechos reservados.",
+      privacy: "Política de privacidad",
+      registered: "Organización comunitaria — Montreal, Quebec",
+      colProgram: "Programa RêvPÈRE",
+      colOrg: "Organización",
+      colSupport: "Ayuda",
+      colContact: "Contacto",
+    },
+  },
+};
+
 export type PillarKey = keyof Translations["pillars"];

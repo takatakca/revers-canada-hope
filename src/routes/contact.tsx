@@ -7,16 +7,18 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { prepareContactSubmission } from "@/lib/contactService";
+import { clearContactSubmissionKey, getContactSubmissionKey } from "@/lib/contact-idempotency";
 import { FIELD_LIMITS } from "@/lib/validation";
 
 const supportTopics = [
-  { value: "Paternité et famille", fr: "Paternité, séparation ou DPJ", en: "Fatherhood, separation or youth protection" },
-  { value: "Aide alimentaire", fr: "Alimentation et besoins des enfants", en: "Food and children’s needs" },
-  { value: "Logement", fr: "Logement et hébergement", en: "Housing and shelter" },
-  { value: "Emploi et numérique", fr: "Emploi, formation et numérique", en: "Employment, training and digital skills" },
-  { value: "Sports et loisirs", fr: "Sports et activités père-enfant", en: "Father-child sports and activities" },
-  { value: "Bénévolat et partenariat", fr: "Bénévolat ou partenariat", en: "Volunteering or partnership" },
-  { value: "Autre", fr: "Autre demande", en: "Other request" },
+  { value: "Paternité et famille", fr: "Paternité, séparation ou DPJ", en: "Fatherhood, separation or youth protection", es: "Paternidad, separación o protección de menores" },
+  { value: "Aide alimentaire", fr: "Alimentation et besoins des enfants", en: "Food and children’s needs", es: "Alimentación y necesidades de los niños" },
+  { value: "Logement", fr: "Logement et hébergement", en: "Housing and shelter", es: "Vivienda y alojamiento" },
+  { value: "Emploi et numérique", fr: "Emploi, formation et numérique", en: "Employment, training and digital skills", es: "Empleo, formación y competencias digitales" },
+  { value: "Sports et loisirs", fr: "Sports et activités père-enfant", en: "Father-child sports and activities", es: "Deportes y actividades entre padres e hijos" },
+  { value: "Bénévolat et partenariat", fr: "Bénévolat ou partenariat", en: "Volunteering or partnership", es: "Voluntariado o colaboración" },
+  { value: "Demande relative aux renseignements personnels", fr: "Accès, rectification, suppression ou retrait du consentement", en: "Access, correction, deletion or consent withdrawal", es: "Acceso, corrección, eliminación o retirada del consentimiento" },
+  { value: "Autre", fr: "Autre demande", en: "Other request", es: "Otra solicitud" },
 ];
 
 export const Route = createFileRoute("/contact")({
@@ -56,7 +58,8 @@ function ContactPage() {
     if (submitting) return;
     setSubmitting(true);
     try {
-      const result = await prepareContactSubmission({ ...form, lang });
+      const submissionKey = await getContactSubmissionKey({ ...form, lang });
+      const result = await prepareContactSubmission({ ...form, lang, submissionKey });
       if (!result.ok) {
         toast.error(result.errors?.includes("backend_unavailable") ? t.contact.unavailable : t.contact.missing);
         return;
@@ -67,6 +70,7 @@ function ContactPage() {
         toast.error(t.contact.unavailable);
         return;
       }
+      clearContactSubmissionKey(submissionKey);
       setForm({ name: "", email: "", phone: "", subject: "", message: "", website: "" });
     } catch {
       toast.error(t.contact.unavailable);
@@ -155,13 +159,13 @@ function ContactPage() {
             />
             <div>
               <label htmlFor="contact-topic" className="mb-2 block text-sm font-semibold text-ink">
-                {lang === "fr" ? "Quel type de soutien cherchez-vous ?" : "What kind of support do you need?"}
+                {lang === "fr" ? "Quel type de soutien cherchez-vous ?" : lang === "es" ? "¿Qué tipo de apoyo necesita?" : "What kind of support do you need?"}
               </label>
               <select id="contact-topic" value={form.subject} onChange={update("subject")}
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <option value="">{lang === "fr" ? "Choisir un sujet (facultatif)" : "Choose a topic (optional)"}</option>
+                <option value="">{lang === "fr" ? "Choisir un sujet (facultatif)" : lang === "es" ? "Elegir un tema (opcional)" : "Choose a topic (optional)"}</option>
                 {supportTopics.map((topic) => <option key={topic.value} value={topic.value}>
-                  {lang === "fr" ? topic.fr : topic.en}
+                  {lang === "fr" ? topic.fr : lang === "es" ? topic.es : topic.en}
                 </option>)}
               </select>
             </div>
@@ -177,7 +181,7 @@ function ContactPage() {
             <p className="text-xs leading-5 text-muted-foreground">
               {lang === "fr"
                 ? "Pour protéger votre famille, ne transmettez pas de numéros de dossier, documents judiciaires, renseignements médicaux ou informations sensibles sur les enfants dans ce formulaire."
-                : "To protect your family, do not include case numbers, court documents, medical details or sensitive information about children in this form."}
+                : lang === "es" ? "Para proteger a su familia, no incluya números de expediente, documentos judiciales, datos médicos ni información sensible sobre los niños en este formulario." : "To protect your family, do not include case numbers, court documents, medical details or sensitive information about children in this form."}
             </p>
             <Button
               type="submit"
