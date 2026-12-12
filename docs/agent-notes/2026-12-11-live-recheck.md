@@ -147,3 +147,19 @@ Signé : ChatGPT GPT-6 — reprise de vérification, 2026-12-12.
 - Aucun merge, approval, déploiement, reset, secret, migration, changement DNS, email, paiement ou déconnexion.
 
 Signé : ChatGPT GPT-6 — preuve publique indépendante, 2026-12-12.
+
+
+## Reprise autorisée et contrôle préalable à fusion — 2026-12-12 (America/Toronto)
+
+- Instruction explicite de Matt dans cette session : Taktak est l'opérateur autorisé; fusion des PR vertes, déploiements et migrations autorisés dans le périmètre; paiements, codes de vérification, signatures et saisie/gestion des secrets restent réservés à Matt; aucun courriel; aucun RESET.
+- Vérification du dépôt : `main` = `8277e52983da022872666afa3e62d5c6d6629e1e`; PR #12 ouverte/non fusionnée, non brouillon, `mergeable=true`, base identique à main et head `c30a7ac47e9d07a9fed327a89642db90a6c6396f`.
+- Relecture indépendante du diff PR #12 : 3 fichiers uniquement — cette note, `src/routes/ressources.tsx`, `tests/resource-directory.test.mjs`. Le correctif ajoute trois ressources locales indépendantes (Maison Oxygène Montréal, Pères Séparés inc., CooPÈRE Rosemont), la divulgation FR/EN de l'adhésion annuelle de 40 $ publiée par Pères Séparés et des assertions de non-régression. Aucun secret, migration, paiement ou envoi n'est inclus.
+- CI exacte du head initial `c30a7ac...` : [REVERS CI PR 48939308374](https://github.com/takatakca/revers-canada-hope/actions/runs/48939308374) SUCCESS; job `quality` terminé, y compris migration check, typecheck, lint, tests unitaires, build et vérification de l'artefact.
+- La revue Claude est `COMMENTED` uniquement : le bot indique qu'il a sauté la revue faute de crédits; ce n'est pas une approbation. Aucune revue `APPROVED` n'est enregistrée. Le patch a été relu manuellement; aucun thread de revue inline n'est ouvert.
+- La lecture des rulesets retourne une liste vide. La lecture de la protection de branche est refusée par GitHub (403); l'état `mergeable_state=clean` est observé, mais les paramètres de protection de branche ne sont pas vérifiables via l'intégration.
+- Le workflow `.github/workflows/confirm-coolify.yml` précise que Coolify construit `main` sur chaque push et attend le SHA en `/healthz`; la confirmation n'exige le `/readyz` 200 que lorsque l'origine est `https://reverscanada.ca`. Le workflow MochaHost a son déploiement automatique derrière la variable `REVERS_MOCHAHOST_DEPLOY=true`, non activée par défaut; aucun dispatch manuel n'est demandé.
+- Production, dernier contrôle indépendant : DNS et TLS valides sur apex/www; `/healthz` sert le SHA main actuel; `/readyz` reste HTTP 503. La fusion de PR #12 n'enlèvera pas le blocage de readiness O-09/O-11.
+- Drive a été re-vérifié : Google Drive est toujours `DISABLED_BY_ADMIN / NOT_AVAILABLE`, `installed=false`; aucune écriture Drive n'est possible depuis cette session. Navigateur connecté non accessible depuis ce contexte. La note GitHub est la seule consignation réellement effectuée.
+- Décision préalable : appliquer la délégation explicite de Matt à la PR #12 si, sur le head nouvellement signé ci-dessous, le contrôle qualité exact-head revient SUCCESS et la PR reste ouverte, non fusionnée et `mergeable=true`. PR #11 reste distincte : son acceptance public est en échec sur `/readyz=503`; aucune fusion de PR #11 n'est autorisée par un statut vert partiel.
+
+Signé : ChatGPT GPT-6 — contrôle préalable et instruction de Matt consignés, 2026-12-12.
