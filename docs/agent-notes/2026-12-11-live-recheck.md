@@ -99,3 +99,36 @@ Signé : ChatGPT GPT-6 — avancement en cours, 2026-12-11.
 - Aucune carte nécessitant Matt, un secret, un paiement ou des données personnelles n'a été approuvée ou traitée.
 
 Signé : ChatGPT GPT-6 — bilan de reprise, 2026-12-11.
+
+
+## Reprise de vérification en direct — 2026-12-12
+
+### Heads GitHub et contrôles
+- Branche par défaut `main` relue : SHA `8277e52983da022872666afa3e62d5c6d6629e1e`, inchangé.
+- PR #11 : ouverte, brouillon, non fusionnée, head `f254c73557c7fa92c4e61ab2b6fb22bfa0d95cc1`, mergeable=true au dernier contrôle. CI sur ce head : push [48908751792](https://github.com/takatakca/revers-canada-hope/actions/runs/48908751792) SUCCESS, PostgreSQL push [48908751813](https://github.com/takatakca/revers-canada-hope/actions/runs/48908751813) SUCCESS, CI PR [48908755860](https://github.com/takatakca/revers-canada-hope/actions/runs/48908755860) SUCCESS, PostgreSQL PR [48908755888](https://github.com/takatakca/revers-canada-hope/actions/runs/48908755888) SUCCESS.
+- PR #12 : ouverte, non fusionnée, head `d1f3c7068b647c07819ed1336cbc1fe47164ff31`, mergeable=true. REVERS CI exact head [48859014935](https://github.com/takatakca/revers-canada-hope/actions/runs/48859014935) SUCCESS. Aucun commentaire de revue APPROVE; le seul enregistrement de revue est un statut COMMENTED du bot Claude indiquant que la revue a été sautée faute de crédits supplémentaires. Aucun crédit ni paiement n'a été acheté.
+- CI main [47605401413](https://github.com/takatakca/revers-canada-hope/actions/runs/47605401413) SUCCESS sur le même SHA `8277e529`; l'exécution ultérieure [47796591843](https://github.com/takatakca/revers-canada-hope/actions/runs/47796591843) a été annulée et ne remplace pas ce résultat vert.
+
+### Réévaluation DNS / TLS / production
+- Le résolveur de ce runtime ne résout aucun de ces hôtes de contrôle : `github.com`, `google.com`, `cloudflare-dns.com`, `dns.google`; il ne résout pas non plus `reverscanada.ca` ni `www.reverscanada.ca`. Les requêtes HTTPS locales échouent en curl exit 6. La preuve DNS est donc **indéterminée depuis ce runner**, et ne prouve pas NXDOMAIN ni une panne DNS publique du site.
+- Le navigateur de recherche n'a pas pu récupérer la racine, `/healthz` ou `/readyz`.
+- Une tentative TCP directe sur 80/443 de l'adresse `209.145.49.63` (IP encodée dans l'ancien origin de preview Coolify, pas une adresse DNS actuelle prouvée) retourne Connection refused depuis le runner. Cela ne démontre pas l'état du domaine de production actuel et aucun handshake TLS/certificat n'a été obtenu.
+- Run [Confirm REVERS CANADA on Coolify 47605476765](https://github.com/takatakca/revers-canada-hope/actions/runs/47605476765), exécuté le 6 décembre 2026 sur le SHA main `8277e529`, a **FAILURE** après 60 tentatives/15 minutes. Son log montre l'origin de preview SSLIP `http://awgyeyiknkiq2vwshfdlg3f6.209.145.49.63.sslip.io`, pas `https://reverscanada.ca`; le corps /healthz est resté vide pour les 60 tentatives. C'est un échec historique du preview, pas une mesure récente du domaine de production et pas une preuve de son statut actuel.
+- Aucun SHA servi, réponse TLS, code HTTP de `/healthz`, ni `/readyz` HTTP 200 n'a été confirmé depuis ce contrôle.
+
+### Worker TAKATAK : conclusion réelle du dernier run planifié
+- Le dernier run [REVERS TAKATAK event delivery 48927953341](https://github.com/takatakca/revers-canada-hope/actions/runs/48927953341) a terminé SUCCESS le 12 décembre, mais ce succès est un **no-op de configuration**.
+- Son log de job indique explicitement `SITE_URL` vide et `WORKER_TOKEN` vide, puis affiche « REVERS outbox is not configured in the GitHub production environment. » et quitte avec code 0 avant tout appel HTTP au endpoint outbox. **Aucun événement TAKATAK n'a été livré par ce run.** O-12 demeure bloquant.
+- Workflow source : `.github/workflows/deliver-takatak-outbox.yml`; le garde-fou est fail-closed et ne fait aucune requête si les deux paramètres de production ne sont pas définis.
+
+### Dépendances qui restent non résolues
+- O-09 : clés/configuration runtime Coolify — action propriétaire.
+- O-10 : secret de signature Stripe et événements webhook — action propriétaire; aucun événement ni paiement de test exécuté.
+- O-11 : projet Supabase opérationnel REVERS `cmcbsbjxrrwtmxvcsbsg` et historique des migrations non accessibles via une connexion active; aucune migration de production.
+- O-12 : `REVERS_PRODUCTION_URL` et `REVERS_OUTBOX_WORKER_TOKEN` absents de l'environnement GitHub Actions Production selon le log du run planifié.
+- Drive : Google Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE`; pas de note Drive ni de contournement.
+- Aucun merge, approbation, reset, déploiement, secret, migration de production, courriel, message externe, achat/paiement, déconnexion, modification DNS ou traitement de données personnelles.
+
+**Résultat :** CI source validée sur les heads PR contrôlés; annuaire et traduction dans deux PR ouvertes. Acceptance de production non atteinte. Ne pas annoncer LIVE/100 %.
+
+Signé : ChatGPT GPT-6 — reprise de vérification, 2026-12-12.
