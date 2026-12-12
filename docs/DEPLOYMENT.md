@@ -1,4 +1,12 @@
 # REVERS CANADA — Deployment runbook
+## Dernière acceptation publique — 2026-12-12
+
+- Read-only GitHub Actions 48939113505 : DNS apex/www résolus vers 209.145.49.63; HTTPS root HEAD sur apex et www passe validation TLS; /healthz fournit ok:true et release=8277e52983da022872666afa3e62d5c6d6629e1e, identique à main.
+- /readyz renvoie HTTP 503 : ok:false, service reverscanada-web, release=8277e52983da022872666afa3e62d5c6d6629e1e. Le workflow d'acceptation est rouge sur le gate readiness, pas sur DNS/TLS/SHA.
+- Le code main src/routes/readyz.ts vérifie env PUBLIC_SITE_URL, REVERS_SESSION_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY puis fait SELECT id sur contacts avec timeout 3.5 sec; tout échec renvoie 503. La raison spécifique est volontairement masquée publiquement.
+- O-09 Coolify et/ou O-11 Supabase/migrations sont les déblocages à examiner par l'opérateur; aucune variable/secret n'a été vue ou modifiée et aucune base n'a été consultée.
+- O-12 : run planifié 48927953341 a SUCCESS de garde-fou mais URL/token sont vides et aucune requête POST n'a été émise.
+- Aucune publication/activation n'est déclarée prête; aucun deploy, DNS edit, secret, migration, email, paiement ou message externe effectué. Drive disabled admin.
 ## Recontrôle live — 2026-12-12
 
 - Main SHA `8277e52983da022872666afa3e62d5c6d6629e1e`, CI [47605401413](https://github.com/takatakca/revers-canada-hope/actions/runs/47605401413) SUCCESS. PR #11 exact head `f254c73557c7fa92c4e61ab2b6fb22bfa0d95cc1` : runs 48908751792/48908751813 (push), 48908755860/48908755888 (PR) SUCCESS. PR #12 head `d1f3c7068b647c07819ed1336cbc1fe47164ff31`, run 48859014935 SUCCESS.

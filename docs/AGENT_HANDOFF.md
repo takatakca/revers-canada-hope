@@ -1,4 +1,16 @@
 # REVERS CANADA — Canonical agent handoff
+## Handoff courant — 2026-12-12 — SHA servi prouvé, readiness bloquée
+
+- main : 8277e52983da022872666afa3e62d5c6d6629e1e.
+- PR #11 : ouverte, draft, non fusionnée. HEAD a82c0d29d83b8ec995adfd0a6f6a9c2f0fea91b9. CI push/PR vertes : 48939108527, 48939113424; Postgres push/PR vertes : 48939108530, 48939113410.
+- PR #12 : ouverte/non fusionnée. HEAD note c30a7ac47e9d07a9fed327a89642db90a6c6396f; CI docs-only précédent 48938842262 SUCCESS; resource code/test commit d3690e5b, CI 48858669962 SUCCESS. Description PR mise à jour avec résultats production.
+- Live acceptance : la sonde read-only 48939113505 prouve DNS apex+www vers 209.145.49.63, TLS HTTPS HEAD correct, /healthz release exact main SHA. Elle échoue avec /readyz HTTP 503, corps ok:false/release main SHA. Le site est joignable et sert le SHA correct, mais l'app ne satisfait pas readiness.
+- Le code main src/routes/readyz.ts exige PUBLIC_SITE_URL, REVERS_SESSION_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY et query SELECT contacts réussie. L'échec est masqué à l'endpoint public; O-09 et/ou O-11 requièrent l'opérateur, ne pas deviner ni exposer.
+- Worker run 48927953341 : succès apparent mais les variables URL/token sont vides; garde-fou sort avant POST, aucun event livré; O-12 bloque.
+- O-10 Stripe reste non testé, O-09/O-11/O-12 owner-gated; Drive disabled admin.
+- Aucun merge, approval, deploy, reset, secret, migration DB, payment, email/outbound send, DNS edit, disconnect ou personal-data handling.
+
+Next : Owner vérifie O-09 et O-11 dans les systèmes exacts et active O-12/O-10 selon le handoff. Après preuve autorisée, relancer la même sonde read-only et tests fonctionnels autorisés; garder NOT 100% jusque /readyz HTTP 200 et intégrations testées.
 ## Handoff courant — 2026-12-12 — acceptance non certifiée
 
 **Repo:** `takatakca/revers-canada-hope`. **main:** `8277e52983da022872666afa3e62d5c6d6629e1e`.

@@ -1,4 +1,19 @@
 # REVERS CANADA — Prioritized task queue
+## Nouvelle priorité — acceptation externe prouvée, readiness bloque (2026-12-12)
+
+| Priorité | Élément | État | Déblocage / preuve exigée |
+| --- | --- | --- | --- |
+| P0 | DNS/TLS / SHA production | PASS depuis runner GitHub | apex+www → 209.145.49.63; HEAD HTTPS apex/www passe TLS; /healthz confirme exactement main 8277e52983da022872666afa3e62d5c6d6629e1e |
+| P0 | /readyz | FAIL / HTTP 503 | ok=false avec release main; vérifier O-09 (PUBLIC_SITE_URL, REVERS_SESSION_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY) et O-11 (table contacts, migrations/historique) dans les bons systèmes |
+| P0 | O-09 Coolify runtime | OWNER BLOCKED | Le propriétaire doit confirmer/remplir les quatre variables de readiness au bon service; aucune valeur vue ou modifiée ici |
+| P0 | O-11 REVERS Supabase | OWNER BLOCKED | Le propriétaire doit connecter le projet REVERS cmcbsbjxrrwtmxvcsbsg, lire historique, appliquer seulement migrations manquantes; aucune requête DB exécutée |
+| P0 | O-10 Stripe | OWNER BLOCKED | Signing secret et événements, puis test-mode vérifié; aucun événement/payment exécuté |
+| P0 | O-12 TAKATAK worker | OWNER BLOCKED | GitHub Production URL/token toujours vides d'après run 48927953341 no-op; aucune livraison |
+| P0 | Drive MAIN FILE | ADMIN BLOCKED | DISABLED_BY_ADMIN / NOT_AVAILABLE; aucune note Drive |
+| P1 | PR #11 | Draft/open; code et workflow CI verts; production probe correctement bloquée sur readiness | 4 jobs CI+Postgres verts; sonde read-only : DNS/TLS/health SHA pass, ready 503 |
+| P1 | PR #12 | Open/unmerged | Resource implementation CI 48858669962 SUCCESS; note audit commit c30a7ac47e9d07a9fed327a89642db90a6c6396f |
+
+Pas de merge ni d'approbation demandés. Production release SHA vérifié mais readiness n'étant pas 200, NE PAS déclarer LIVE-ready ou 100%. Aucun reset, déploiement, secret, migration, paiement, email, POST externe ou modification DNS.
 ## Priorité de clôture — recontrôle live du 2026-12-12
 
 | Priorité | Action | État actuel | Déblocage / preuve exigée |

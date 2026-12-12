@@ -56,3 +56,5 @@
 
 | 2026-12-12 | Treat a successful scheduled outbox job with missing URL/token as a no-op, not delivery proof | The fail-closed GitHub action exits zero when the production URL or worker token is absent | Run 48927953341 logged both environment values empty and exited before POST; O-12 remains open until a real authorized delivery smoke test is proven. |
 | 2026-12-12 | Treat runner DNS failure as indeterminate when control domains also fail | A failed target lookup from a malfunctioning resolver cannot establish authoritative NXDOMAIN or public outage | github.com, google.com, cloudflare-dns.com and dns.google also failed in this runner; do not label reverscanada.ca DNS down without an independent public resolver. |
+
+| 2026-12-12 | Readiness must require the operational REVERS contacts query in addition to runtime URL/session configuration | A green build and correct served SHA do not prove the application can reach its primary database | Independent production probe found DNS/TLS and /healthz main SHA pass but /readyz 503; investigate only owner-gated O-09/O-11, never infer readiness. |

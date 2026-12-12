@@ -1,4 +1,15 @@
 # Owner actions — reverscanada.ca
+## Preuve publique — 2026-12-12 (aucun changement propriétaire exécuté)
+
+- Read-only probe 48939113505 : DNS et TLS publics fonctionnent, et /healthz confirme SHA main 8277e52983da022872666afa3e62d5c6d6629e1e. Cependant /readyz HTTP 503 (ok=false).
+- Le code readiness sur main vérifie PUBLIC_SITE_URL, REVERS_SESSION_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, puis SELECT sur contacts. Au moins une condition est en échec; l'endpoint public ne précise pas laquelle.
+- O-09 : propriétaire doit vérifier les quatre variables dans l'environnement Coolify exact et redémarrer l'application après validation.
+- O-11 : propriétaire doit connecter le projet REVERS cmcbsbjxrrwtmxvcsbsg, lire l'historique des migrations, appliquer seulement les manquantes et vérifier le chemin service-role/contacts. Aucune base n'a été touchée.
+- O-12 : log worker 48927953341 montre URL/token vides, donc aucun POST/événement; propriétaire doit synchroniser les deux valeurs entre GitHub Production et Coolify.
+- O-10 : propriétaire doit configurer le signing secret et les événements Stripe; aucun paiement ou webhook n'a été émis.
+- Drive demeure DISABLED_BY_ADMIN / NOT_AVAILABLE.
+
+Aucun changement de secret, migration, achat, email, déploiement, DNS edit, reset, disconnect ou données personnelles effectué.
 ## Recontrôle indépendant — 2026-12-12 (aucune action owner exécutée)
 
 - PR #11 toujours OPEN/DRAFT, head f254c73557c7fa92c4e61ab2b6fb22bfa0d95cc1; PR #12 OPEN, head d1f3c7068b647c07819ed1336cbc1fe47164ff31; leurs CI mentionnées dans le handoff sont vertes. Aucune fusion ni revue APPROVE n'a été soumise. O-01 n'a donc pas été exécuté.

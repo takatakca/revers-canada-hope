@@ -1,4 +1,16 @@
 # REVERS CANADA — Project status
+## Preuve d'acceptation publique — 2026-12-12 (runner GitHub, lecture seule)
+
+- PR #11 head de la sonde : a82c0d29d83b8ec995adfd0a6f6a9c2f0fea91b9. CI push 48939108527 SUCCESS et PR 48939113424 SUCCESS. PostgreSQL push 48939108530 et PR 48939113410 SUCCESS.
+- La sonde 48939113505 utilise seulement DNS + HTTPS HEAD/GET; aucun secret ni POST.
+- DNS de GitHub Actions : apex et www résolvent vers 209.145.49.63.
+- HTTPS root sur apex et www : HEAD réussis avec validation TLS normale (pas d'option insecure).
+- /healthz : ok=true et release 8277e52983da022872666afa3e62d5c6d6629e1e, exactement égal au SHA de main recontrôlé.
+- /readyz : HTTP 503, corps {"ok":false,"service":"reverscanada-web","release":"8277e52983da022872666afa3e62d5c6d6629e1e"}. Le workflow d'acceptation se termine FAILURE à juste titre sur cette condition. Production est accessible, TLS fonctionne, et le bon SHA est servi; l'application n'est PAS prête.
+- Le code src/routes/readyz.ts sur main (blob 1effa5b4c2c61227dccd9bcb47eacf0ccf531876) calcule la readiness par combinaison de PUBLIC_SITE_URL, REVERS_SESSION_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY et un SELECT borné réussi sur la table opérationnelle contacts. Le corps public ne révèle pas la raison précise; O-09 runtime et/ou O-11 base/migrations doivent être vérifiés par le propriétaire dans les services exacts.
+- Le run worker 48927953341 reste un no-op : variables URL/token vides, aucun POST ni événement livré; O-12 non terminé.
+- Google Drive toujours DISABLED_BY_ADMIN / NOT_AVAILABLE; notes GitHub seulement.
+
 ## Contrôle live suivant — 2026-12-12 (lecture seule)
 
 - **main** : SHA courant `8277e52983da022872666afa3e62d5c6d6629e1e`. CI push [47605401413](https://github.com/takatakca/revers-canada-hope/actions/runs/47605401413) SUCCESS sur ce SHA; run [47796591843](https://github.com/takatakca/revers-canada-hope/actions/runs/47796591843) annulé, pas un échec de test.
