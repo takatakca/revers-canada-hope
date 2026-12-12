@@ -14,6 +14,14 @@ test("REVERS resource directory links to identified official service pages", asy
     page,
     /https:\/\/www\.retraitequebec\.gouv\.qc\.ca\/fr\/citoyens\/enfants\/allocation-famille\/je-partage-garde-enfant/,
   );
+  assert.match(
+    page,
+    /https:\/\/rvpaternite\.org\/services-aux-peres\/hebergement-pere-enfant-accueil-telephonique-et-en-personne-aux-hommes-en-difficulte\//,
+  );
+  assert.match(page, /https:\/\/www\.peres-separes\.qc\.ca\/nos-principaux-services/);
+  assert.match(page, /adhésion annuelle affichée est de 40 \$/);
+  assert.match(page, /annual membership fee is listed/);
+  assert.match(page, /https:\/\/www\.coopere\.ca\/services\/soutien-individuel\//);
   assert.match(page, /Ces services sont indépendants de REVERS CANADA/);
   assert.match(page, /These services are independent of REVERS CANADA/);
 });
