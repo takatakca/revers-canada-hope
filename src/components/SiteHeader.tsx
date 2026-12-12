@@ -138,12 +138,12 @@ export function SiteHeader() {
             to="/revpere"
             className="hidden bg-[color:var(--leaf)] px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[color:var(--teal-deep)] sm:inline-block 2xl:px-6"
           >
-            {lang === "fr" ? "Commencer" : "Get started"}
+            {lang === "fr" ? "Commencer" : lang === "es" ? "Comenzar" : "Get started"}
           </Link>
           <button
             className="-mr-2 p-2 text-white xl:hidden"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
+            aria-label={lang === "es" ? "Menú" : "Menu"}
             aria-expanded={open}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -200,7 +200,7 @@ export function SiteHeader() {
               href="/api/auth/takatak/start"
               className="mt-3 block border border-white/25 px-6 py-4 text-center text-[13px] font-semibold uppercase tracking-[0.16em] text-white/85"
             >
-              {lang === "fr" ? "Compte TAKATAK" : "TAKATAK account"}
+              {lang === "fr" ? "Compte TAKATAK" : lang === "es" ? "Cuenta TAKATAK" : "TAKATAK account"}
             </a>
             <Link
               to="/donate"
