@@ -37,3 +37,14 @@ test("homepage and shared header select Spanish content rather than English fall
   assert.match(header, /lang === "es" \? "Cuenta TAKATAK"/);
   assert.match(header, /lang === "es" \? "Menú"/);
 });
+
+test("homepage document metadata follows the selected Spanish locale", async () => {
+  const route = await readFile(new URL("../src/routes/index.tsx", import.meta.url), "utf8");
+
+  assert.match(route, /es: \{\s*title: "REVERS CANADA — RêvPÈRE: empleo y autonomía"/);
+  assert.match(route, /description:\s*"RêvPÈRE acompaña a los padres de Montreal/);
+  assert.match(route, /document\.title = metadata\.title;/);
+  assert.match(route, /meta\[name="description"\]/);
+  assert.match(route, /meta\[property="og:description"\]/);
+  assert.doesNotMatch(route, /FR\/EN editorial copy/);
+});

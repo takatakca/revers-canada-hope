@@ -45,9 +45,46 @@ const pillarSlugs = ["emploi", "numerique", "web", "distance", "ia"] as const;
 
 export function HomePage() {
   const { lang } = useLang();
-  // The dedicated homepage art direction currently has FR/EN editorial copy; keep ES selection usable with an explicit EN fallback.
+  // Homepage editorial content is fully localized in French, English and Spanish.
   const copy = homeCopy[lang];
   const [activePillar, setActivePillar] = useState<string>(pillarSlugs[0]);
+
+  useEffect(() => {
+    const metadata = {
+      fr: {
+        title: "REVERS CANADA — RêvPÈRE : emploi et autonomie",
+        description:
+          "RêvPÈRE accompagne les pères de Montréal vers l'emploi, l'autonomie numérique, le Web, le télétravail et l'intelligence artificielle.",
+        socialDescription:
+          "Aider un père à se remettre debout, c'est aussi aider ses enfants à avancer.",
+      },
+      en: {
+        title: "REVERS CANADA — RêvPÈRE: employment and independence",
+        description:
+          "RêvPÈRE supports fathers in Montréal with employment, digital skills, web, remote work and artificial intelligence.",
+        socialDescription:
+          "Helping a father get back on his feet also helps his children move forward.",
+      },
+      es: {
+        title: "REVERS CANADA — RêvPÈRE: empleo y autonomía",
+        description:
+          "RêvPÈRE acompaña a los padres de Montreal hacia el empleo y la autonomía digital mediante informática, web, teletrabajo e inteligencia artificial.",
+        socialDescription:
+          "Ayudar a un padre a ponerse de pie también ayuda a sus hijos a salir adelante.",
+      },
+    }[lang];
+
+    document.title = metadata.title;
+    document
+      .querySelector<HTMLMetaElement>('meta[name="description"]')
+      ?.setAttribute("content", metadata.description);
+    document
+      .querySelector<HTMLMetaElement>('meta[property="og:title"]')
+      ?.setAttribute("content", metadata.title);
+    document
+      .querySelector<HTMLMetaElement>('meta[property="og:description"]')
+      ?.setAttribute("content", metadata.socialDescription);
+  }, [lang]);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
