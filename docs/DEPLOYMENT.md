@@ -1,4 +1,41 @@
 # REVERS CANADA — Deployment runbook
+## Dernière acceptation publique — 2026-12-12
+
+- Read-only GitHub Actions 48939113505 : DNS apex/www résolus vers 209.145.49.63; HTTPS root HEAD sur apex et www passe validation TLS; /healthz fournit ok:true et release=8277e52983da022872666afa3e62d5c6d6629e1e, identique à main.
+- /readyz renvoie HTTP 503 : ok:false, service reverscanada-web, release=8277e52983da022872666afa3e62d5c6d6629e1e. Le workflow d'acceptation est rouge sur le gate readiness, pas sur DNS/TLS/SHA.
+- Le code main src/routes/readyz.ts vérifie env PUBLIC_SITE_URL, REVERS_SESSION_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY puis fait SELECT id sur contacts avec timeout 3.5 sec; tout échec renvoie 503. La raison spécifique est volontairement masquée publiquement.
+- O-09 Coolify et/ou O-11 Supabase/migrations sont les déblocages à examiner par l'opérateur; aucune variable/secret n'a été vue ou modifiée et aucune base n'a été consultée.
+- O-12 : run planifié 48927953341 a SUCCESS de garde-fou mais URL/token sont vides et aucune requête POST n'a été émise.
+- Aucune publication/activation n'est déclarée prête; aucun deploy, DNS edit, secret, migration, email, paiement ou message externe effectué. Drive disabled admin.
+## Recontrôle live — 2026-12-12
+
+- Main SHA `8277e52983da022872666afa3e62d5c6d6629e1e`, CI [47605401413](https://github.com/takatakca/revers-canada-hope/actions/runs/47605401413) SUCCESS. PR #11 exact head `f254c73557c7fa92c4e61ab2b6fb22bfa0d95cc1` : runs 48908751792/48908751813 (push), 48908755860/48908755888 (PR) SUCCESS. PR #12 head `d1f3c7068b647c07819ed1336cbc1fe47164ff31`, run 48859014935 SUCCESS.
+- Confirm Coolify [47605476765](https://github.com/takatakca/revers-canada-hope/actions/runs/47605476765) FAILURE le 2026-12-06 après 60 tentatives sur l'ancien origin preview sslip.io; le body /healthz est vide. Ce run n'a pas interrogé https://reverscanada.ca et n'est pas une mesure du site public actuel.
+- Run planifié worker [48927953341](https://github.com/takatakca/revers-canada-hope/actions/runs/48927953341) SUCCESS, mais log : SITE_URL vide, WORKER_TOKEN vide, message outbox not configured, `exit 0` avant POST. Aucun événement livré; O-12 non configuré.
+- DNS : le runner ne résout pas apex/www et ne résout pas non plus github.com/google.com/cloudflare-dns.com/dns.google. C'est une incapacité du résolveur de cet environnement, pas un verdict DNS public. Les demandes HTTPS locales ne fournissent aucun handshake TLS ni HTTP. `/healthz.release`, `/readyz` et le SHA servi sont non vérifiés.
+- Aucun `REVERS_COOLIFY_ORIGIN=https://reverscanada.ca` n'a été présumé ou changé. Pas de dispatch manuel, deploy, DNS change, secret, migration, email ou POST worker effectué.
+- Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE`. O-09 runtime Coolify, O-10 Stripe webhook, O-11 project/migrations Supabase, O-12 worker URL/token restent owner-gated.
+
+
+
+## Preuve de session — 2026-12-11
+
+- PR #11 code/test SHA `02d4e7d55d3319a601b3904997bbd80b2e2a97ef` : REVERS CI 48908525934 et 48908532972 **SUCCESS**; PostgreSQL 48908525959 et 48908532983 **SUCCESS**. Le présent commit est documentation seulement; son CI exact-head doit être vérifié.
+- PR #12 head `d1f3c7068b647c07819ed1336cbc1fe47164ff31` : REVERS CI 48859014935 **SUCCESS**.
+- Requêtes du runner : apex reverscanada.ca et www.reverscanada.ca sans résultat getent; curl exit 6 pour https://reverscanada.ca/, /healthz, /readyz et www. Aucun handshake TLS ni réponse HTTP n'a été établi.
+- Le résultat ne prouve pas NXDOMAIN ou indisponibilité du site pour le public. Il ne prouve surtout pas le SHA déployé, le TLS externe ou le /readyz public. État production = **NON CERTIFIÉ**.
+- Aucun déploiement/accès Coolify, modification DNS, secret, migration de production ou action sur la base n'a été exécuté. PR #11 draft non fusionnée; PR #12 ouverte non fusionnée.
+- Google Drive DISABLED_BY_ADMIN / NOT_AVAILABLE; journal de reprise et handoff sont sur GitHub uniquement.
+
+
+## Contrôle d'accès et état DNS — 2026-12-11
+
+- PR #11 source/test head 01cbffe043783cb02e9c2e3b78c538a8683963fa: [REVERS CI 48908047975](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047975) SUCCESS; [PostgreSQL 48908047972](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047972) SUCCESS. Un commit documentaire succède à ce SHA; vérifier ses propres workflows avant d'annoncer ce dernier head comme CI vert.
+- PR #12 exact head d1f3c7068b647c07819ed1336cbc1fe47164ff31: [REVERS CI 48859014935](https://github.com/takatakca/revers-canada-hope/actions/runs/48859014935) SUCCESS.
+- DNS observé dans cette session : ni reverscanada.ca ni www.reverscanada.ca ne donnent de réponse via getent; les demandes HTTPS racine, /healthz, /readyz et www échouent avec curl exit 6 « Could not resolve host ». Ce résultat décrit l'accès depuis le runner, pas un statut autoritatif du site.
+- Pas de réponse HTTP : ne pas déclarer le domaine hors ligne, et ne pas certifier le release SHA, TLS ni /readyz tant qu'une sonde publique indépendante réussie ne le confirme pas.
+- Aucune action de déploiement, DNS, secret, migration de production ou utilisation de Coolify n'a été faite. PR #11 reste draft; PR #12 reste ouverte/non fusionnée.
+- Google Drive indisponible administrativement (DISABLED_BY_ADMIN / NOT_AVAILABLE); la documentation de cette session se trouve dans WORKLOG + handoff GitHub, pas dans Drive.
 
 Production target: `https://reverscanada.ca` (domain confirmed by owner, not live-verified). Hosting architecture from repository: MochaHost cPanel / Passenger Node.js 22, immutable Nitro builds performed by GitHub Actions.
 
@@ -147,3 +184,40 @@ The step-by-step owner actions for the Coolify release (keys, webhook events, mi
 - Next safe sequence: owner completes O-09 and O-11 manually in the correct services; then run C-09 against the public production domain and prove exact `/healthz.release` plus `/readyz` HTTP 200; only then owner completes O-12. After that, run the full C-08 production smoke suite (forms, SMTP-only delivery, Stripe signed events, TAKATAK exchange/outbox, restricted support access) and record exact evidence. Do not mark 100% until each passes.
 
 Signed: Taktak.
+
+## Current release gate — 2026-12-08
+
+- Latest working branch: feat/smtp-server-only (not deployed); production auto-deploy remains tied to main. Main SHA 8277e52983da022872666afa3e62d5c6d6629e1e; no merge/deployment performed.
+- Contact submission idempotency migration 20261208010000_contact_submission_key.sql and UI/API wiring are committed on the feature branch. Migration is tested only in an isolated PostgreSQL 17 GitHub Actions service. It is not applied to production.
+- Production Supabase project cmcbsbjxrrwtmxvcsbsg was not present in the connected Supabase project list. Do not target another project. Owner must restore the correct project access and complete O-09/O-11 before readiness can pass.
+- Latest CI and PostgreSQL integration runs for the current branch head are queued/pending; no release certification until completed. /healthz and /readyz remain not live-certified.
+- No SMTP credentials were configured or read; no real email sent. No deployment or merge.
+
+
+## Current release certification — 2026-12-11
+
+- Main baseline at this audit: 8277e52983da022872666afa3e62d5c6d6629e1e. The application changes in PR #11 and resource-directory changes in PR #12 are on feature branches and remain unmerged. No production deployment was triggered or performed from this session.
+- PR #11 current head e0a8d60d7aafd9685d6e25ff239ab373fb54be9e: [REVERS CI 48802830633](https://github.com/takatakca/revers-canada-hope/actions/runs/48802830633) and [PostgreSQL integration 48802830629](https://github.com/takatakca/revers-canada-hope/actions/runs/48802830629) both SUCCESS.
+- PR #12 head 8a93eb985bb7cdef754fc4a9bb6dcd7019d9c2b4: [REVERS CI 48801538896](https://github.com/takatakca/revers-canada-hope/actions/runs/48801538896) SUCCESS.
+- Live DNS failed to resolve reverscanada.ca in this session. No HTTP response could be obtained from the root, /healthz or /readyz; the current production release and readiness are not certified. Historical project/Drive evidence from 2026-11-04 says /healthz release 91c6618 and /readyz HTTP 503.
+- Coolify runtime settings (O-09), Stripe webhook settings (O-10), REVERS-only database migration review/application (O-11), and GitHub outbox worker settings (O-12) remain owner-managed prerequisites. Check the correct operational database ref cmcbsbjxrrwtmxvcsbsg; do not substitute another project.
+- A green GitHub Actions build does not deploy a feature branch or certify the production website. SMTP transport tests use mocked failures; no production email was sent. Stripe, TAKATAK, support authorization and full production flows remain unverified.
+
+Release gate remains closed until owner configuration, exact SHA health proof, /readyz HTTP 200, and authorized end-to-end integration tests pass. Do not dispatch deployment or merge these PRs without Matt's decision.
+
+
+
+## Signed continuation — 2026-12-11 (after additional resource verification)
+
+- PR #12 [Add verified Montréal father-support resources](https://github.com/takatakca/revers-canada-hope/pull/12) remains open/unmerged. Current head: `d1f3c7068b647c07819ed1336cbc1fe47164ff31`; its final commit changes only the signed audit note.
+- The resource-directory implementation commit `d3690e5b594a96dcd331285d653b5de3a338c88c` passed [REVERS CI run 48858669962](https://github.com/takatakca/revers-canada-hope/actions/runs/48858669962): install, migration verification, TypeScript, lint, unit tests, build and output validation all succeeded.
+- Updated the Pères Séparés inc. FR/EN card to disclose the organization's published annual membership fee of **$40** and advise users to confirm current terms directly; the regression test asserts both language disclosures. Source: https://www.peres-separes.qc.ca/nos-principaux-services.
+- Re-opened and rechecked the Maison Oxygène Montréal and CooPÈRE official service pages. Their descriptions remain limited to services those pages list.
+- PR #11 remains open/draft/unmerged at `23349cf139069b9c60bf6fc232d3c76b7deb4434`; its latest code/notes CI and PostgreSQL integration runs 48803454600 and 48803454603 succeeded. No approval was submitted.
+- GitHub has no open issues for this repository in the latest search.
+- Live verification was repeated from browser and terminal. DNS for `reverscanada.ca` and `www.reverscanada.ca` did not resolve; requests to site root, `/healthz` and `/readyz` failed before HTTP. Production release SHA/readiness remain **unverified**, not declared offline.
+- Google Drive integration search returned `DISABLED_BY_ADMIN` / `NOT_AVAILABLE`; no Drive write or workaround was possible. GitHub notes are signed, but Drive synchronization is still outstanding.
+- An automated PR #12 review was skipped because organization extra-usage credits were unavailable. No credits or payment were purchased; no review approval or merge was submitted.
+- No email/SMS, purchase/payment, secret access/change, production database/migration, personal-data handling, disconnect, reset, DNS change, merge or deployment was performed.
+
+Signed: ChatGPT GPT-6 — continuation audit, 2026-12-11.

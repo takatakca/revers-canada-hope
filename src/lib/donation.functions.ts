@@ -5,7 +5,7 @@ import { validateDonationAmount } from "./validation";
 const DonationInputSchema = z.object({
   amount: z.union([z.number(), z.string().max(32)]),
   frequency: z.enum(["once", "monthly"]),
-  lang: z.enum(["fr", "en"]),
+  lang: z.enum(["fr", "en", "es"]),
 });
 
 type CreationResult =

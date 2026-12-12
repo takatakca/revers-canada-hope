@@ -1,0 +1,30 @@
+name: SMTP lockfile repair
+on:
+  push:
+    branches: [feat/smtp-server-only]
+    paths: ['.github/workflows/smtp-lockfile.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/feat/smtp-server-only'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - run: npm ci --ignore-scripts
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'build: synchronize SMTP dependency lockfile'
+            git push origin HEAD:refs/heads/feat/smtp-server-only
+          fi
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test

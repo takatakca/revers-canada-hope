@@ -9,6 +9,7 @@ export type ContactInput = {
   message: string;
   website?: string;
   lang?: string;
+  submissionKey: string;
 };
 
 export type ContactSubmission = {
@@ -50,6 +51,7 @@ export async function prepareContactSubmission(
     submittedAt: new Date().toISOString(),
     source: "REVERS_CANADA_GAR" as const,
     lang: input.lang ?? "fr",
+    submissionKey: input.submissionKey,
   };
 
   try {
@@ -59,12 +61,14 @@ export async function prepareContactSubmission(
       body: JSON.stringify({
         ...payload,
         website: "",
+        submissionKey: input.submissionKey,
       }),
     });
 
     const result = (await response.json()) as {
       ok?: boolean;
       saved?: boolean;
+      idempotent?: boolean;
     };
 
     if (!response.ok || result.ok !== true || result.saved !== true) {

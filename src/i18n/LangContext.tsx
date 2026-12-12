@@ -9,18 +9,48 @@ type Ctx = {
 
 const LangContext = createContext<Ctx | null>(null);
 
+function detectBrowserLanguage(): Lang {
+  if (typeof navigator === "undefined") return "fr";
+  const candidates = navigator.languages?.length ? navigator.languages : [navigator.language];
+  for (const candidate of candidates) {
+    const normalized = candidate.toLowerCase();
+    if (normalized.startsWith("fr")) return "fr";
+    if (normalized.startsWith("es")) return "es";
+    if (normalized.startsWith("en")) return "en";
+  }
+  return "fr";
+}
+
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("fr");
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const stored = localStorage.getItem("revers-lang") as Lang | null;
-    if (stored === "fr" || stored === "en") setLangState(stored);
+    let selected: Lang = detectBrowserLanguage();
+    try {
+      const stored = window.localStorage.getItem("revers-lang");
+      if (stored === "fr" || stored === "en" || stored === "es") {
+        selected = stored;
+      }
+    } catch {
+      // Browser storage may be disabled; browser-language detection still works.
+    }
+    setLangState(selected);
+    document.documentElement.lang = selected;
   }, []);
 
-  const setLang = (l: Lang) => {
-    setLangState(l);
-    if (typeof window !== "undefined") localStorage.setItem("revers-lang", l);
+  useEffect(() => {
+    if (typeof document !== "undefined") document.documentElement.lang = lang;
+  }, [lang]);
+
+  const setLang = (next: Lang) => {
+    setLangState(next);
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem("revers-lang", next);
+      } catch {
+        // Language remains selected for this page session.
+      }
+    }
   };
 
   return (
