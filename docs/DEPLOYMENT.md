@@ -1,5 +1,15 @@
 # REVERS CANADA — Deployment runbook
 
+## Preuve de session — 2026-12-11
+
+- PR #11 code/test SHA `02d4e7d55d3319a601b3904997bbd80b2e2a97ef` : REVERS CI 48908525934 et 48908532972 **SUCCESS**; PostgreSQL 48908525959 et 48908532983 **SUCCESS**. Le présent commit est documentation seulement; son CI exact-head doit être vérifié.
+- PR #12 head `d1f3c7068b647c07819ed1336cbc1fe47164ff31` : REVERS CI 48859014935 **SUCCESS**.
+- Requêtes du runner : apex reverscanada.ca et www.reverscanada.ca sans résultat getent; curl exit 6 pour https://reverscanada.ca/, /healthz, /readyz et www. Aucun handshake TLS ni réponse HTTP n'a été établi.
+- Le résultat ne prouve pas NXDOMAIN ou indisponibilité du site pour le public. Il ne prouve surtout pas le SHA déployé, le TLS externe ou le /readyz public. État production = **NON CERTIFIÉ**.
+- Aucun déploiement/accès Coolify, modification DNS, secret, migration de production ou action sur la base n'a été exécuté. PR #11 draft non fusionnée; PR #12 ouverte non fusionnée.
+- Google Drive DISABLED_BY_ADMIN / NOT_AVAILABLE; journal de reprise et handoff sont sur GitHub uniquement.
+
+
 ## Contrôle d'accès et état DNS — 2026-12-11
 
 - PR #11 source/test head 01cbffe043783cb02e9c2e3b78c538a8683963fa: [REVERS CI 48908047975](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047975) SUCCESS; [PostgreSQL 48908047972](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047972) SUCCESS. Un commit documentaire succède à ce SHA; vérifier ses propres workflows avant d'annoncer ce dernier head comme CI vert.

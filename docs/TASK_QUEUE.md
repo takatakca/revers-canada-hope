@@ -1,5 +1,18 @@
 # REVERS CANADA — Prioritized task queue
 
+## Mise à jour — 2026-12-11 — ES homepage & validation
+
+| Priorité | Tâche | État | Preuve / critère |
+| --- | --- | --- | --- |
+| P1 | Traduction ES complète de la page d'accueil | Code/test terminé; head 02d4e7d55d3319a601b3904997bbd80b2e2a97ef validé | REVERS CI 48908525934 et 48908532972 SUCCESS; Postgres 48908525959 et 48908532983 SUCCESS; copies éditoriales, textes alternatifs, CTA/header, métadonnées navigateur/Open Graph |
+| P0 | Validation du dernier commit documentaire | En attente de CI exact-head | Tous les jobs doivent finir SUCCESS; les runs précédents ne sont pas transférables au SHA documentaire |
+| P0 | DNS / santé / release production | Bloqué / non certifié | DNS du runner sans résultat sur apex/www; curl 6 pour racine, /healthz, /readyz; exiger preuve externe du SHA, TLS, /readyz 200 |
+| P0 | Notes Drive | Bloqué par administrateur | Google Drive DISABLED_BY_ADMIN / NOT_AVAILABLE; journal signé GitHub utilisé sans contournement |
+| P1 | Resource directory PR #12 | PR ouverte/non fusionnée; head d1f3c7068b647c07819ed1336cbc1fe47164ff31; CI 48859014935 SUCCESS | Vérification d'implémentation PR #12 48858669962 SUCCESS |
+
+PR #11 reste ouverte, draft, non approuvée/non fusionnée. PR #12 reste ouverte et non fusionnée. Aucun déploiement, reset, secret, migration de prod, courriel, paiement ni modification DNS. CI vert ≠ LIVE.
+
+
 ## Reprise du 2026-12-11 — traduction ES et vérification CI
 
 | Priorité | Tâche | État | Critère / preuve |

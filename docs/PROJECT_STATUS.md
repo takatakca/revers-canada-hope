@@ -1,5 +1,15 @@
 # REVERS CANADA — Project status
 
+## Vérification finale de traduction et CI — 2026-12-11
+
+- **PR #11** : toujours ouverte, draft et non fusionnée. Head applicatif/test validé : `02d4e7d55d3319a601b3904997bbd80b2e2a97ef`. REVERS CI [48908525934](https://github.com/takatakca/revers-canada-hope/actions/runs/48908525934) et son miroir PR [48908532972](https://github.com/takatakca/revers-canada-hope/actions/runs/48908532972) : **SUCCESS** (installation, migration QA, typecheck, lint, tests, build, validation output). PostgreSQL [48908525959](https://github.com/takatakca/revers-canada-hope/actions/runs/48908525959) et miroir PR [48908532983](https://github.com/takatakca/revers-canada-hope/actions/runs/48908532983) : **SUCCESS** (schéma isolé, migration idempotency, contraintes, tests de rétention/désinscription). Le présent commit ne change que la documentation et doit encore avoir son CI exact-head vérifié.
+- **Traduction ES terminée sur la page d'accueil** : objet homeCopy.es complet, mêmes clés que EN; la route choisit homeCopy[lang]. Textes alternatifs des trois volets, libellés header/CTA/menu/compte, document.title, description, og:title et og:description désormais localisés. Le test tests/homepage-spanish-copy.test.mjs couvre parité structurelle et métadonnées.
+- **PR #12** : ouverte et non fusionnée, head `d1f3c7068b647c07819ed1336cbc1fe47164ff31`; REVERS CI [48859014935](https://github.com/takatakca/revers-canada-hope/actions/runs/48859014935) **SUCCESS**. Le code de cartes de ressources et disclosure prix a passé CI 48858669962 sur d3690e5b.
+- **DNS / production** : getent ne résout pas reverscanada.ca ni www.reverscanada.ca dans ce runner. HTTPS sur racine, /healthz et /readyz retourne curl exit 6 avant connexion. Cela ne prouve pas que le site est hors ligne; SHA de production, TLS, santé et readiness restent non vérifiés. Aucun déploiement.
+- **Google Drive** : DISABLED_BY_ADMIN / NOT_AVAILABLE. Aucune note Drive ne peut être écrite par ce compte. Worklog et documents canoniques signés sont dans GitHub.
+- Aucun merge, approbation, deploy, reset, secret, migration de production, courriel, paiement, modification DNS ou traitement de données personnelles. Ni PR n'est déclarée LIVE; le code CI vert ne prouve pas la publication.
+
+
 ## Vérification de reprise — 2026-12-11 (Québec)
 
 - PR #11 est ouverte, en brouillon et non fusionnée. Code/test head validé : 01cbffe043783cb02e9c2e3b78c538a8683963fa. [REVERS CI 48908047975](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047975) **SUCCESS** : installation, migration QA, TypeScript, lint, tests unitaires, build et validation de sortie. [PostgreSQL 48908047972](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047972) **SUCCESS** : schéma isolé, migration d'idempotence, contraintes, conservation après échec SMTP simulé et désinscription HMAC. Un commit documentaire pourra suivre ce SHA; son CI doit être vérifié séparément.

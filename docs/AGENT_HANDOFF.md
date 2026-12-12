@@ -1,5 +1,19 @@
 # REVERS CANADA — Canonical agent handoff
 
+## Handoff de clôture — 2026-12-11 — homepage ES
+
+**Repo:** takatakca/revers-canada-hope. **PR #11:** feat/smtp-server-only. **PR #12:** agent/revers-resource-directory-20261211.
+
+- **PR #11** est ouverte, draft et non fusionnée. Code/test head validé `02d4e7d55d3319a601b3904997bbd80b2e2a97ef`. REVERS CI push [48908525934](https://github.com/takatakca/revers-canada-hope/actions/runs/48908525934) + PR [48908532972](https://github.com/takatakca/revers-canada-hope/actions/runs/48908532972) SUCCESS, étapes qualité complètes. PostgreSQL push [48908525959](https://github.com/takatakca/revers-canada-hope/actions/runs/48908525959) + PR [48908532983](https://github.com/takatakca/revers-canada-hope/actions/runs/48908532983) SUCCESS, toutes étapes intégration complètes.
+- **Espagnol homepage :** src/content/home.ts — homeCopy.es reprend la structure EN/FR et toutes les sections; src/routes/index.tsx — sélection locale, textes alternatifs ES et metadata browser/Open Graph ES au changement de langue; SiteHeader — labels CTA, menu et compte TAKATAK ES; tests/homepage-spanish-copy.test.mjs — parité de structure, labels et meta.
+- **PR #12** reste ouverte/non fusionnée; head `d1f3c7068b647c07819ed1336cbc1fe47164ff31`; REVERS CI 48859014935 SUCCESS.
+- **Production** : DNS apex/www n'est pas résolu depuis ce runner; curl exit 6 pour racine, /healthz et /readyz. Ne pas conclure que le site est hors ligne sur cette seule observation. SHA actif, TLS et readiness n'ont pas pu être certifiés; aucun deploy tenté.
+- **Drive** : administrativement désactivé (DISABLED_BY_ADMIN / NOT_AVAILABLE), aucune écriture possible; pas de substitut via un autre compte/outil.
+- **Sécurité / autonomie** : aucune approbation, merge, reset, secret, migration de production, transaction, courriel, modification DNS ni données personnelles traitées.
+
+**Prochaine étape :** contrôler CI du commit documentaire courant; actualiser PR #11 description; laisser les PR ouvertes. Publication impossible à certifier sans DNS public, `healthz.release` exact et `readyz` HTTP 200. **NOT LIVE-VERIFIED / NOT 100%.**
+
+
 ## Handoff courant — 2026-12-11 (session espagnole)
 
 **Source:** takatakca/revers-canada-hope, PR #11 feat/smtp-server-only; PR #12 reste indépendante.
