@@ -1,4 +1,20 @@
 # REVERS CANADA — Canonical agent handoff
+## Handoff courant — 2026-12-12 — acceptance non certifiée
+
+**Repo:** `takatakca/revers-canada-hope`. **main:** `8277e52983da022872666afa3e62d5c6d6629e1e`.
+
+- PR #11 (brouillon) : head f254c73557c7fa92c4e61ab2b6fb22bfa0d95cc1, ouverte/non fusionnée; quatre contrôles exact-head verts : 48908751792, 48908751813, 48908755860, 48908755888.
+- PR #12 : head d1f3c7068b647c07819ed1336cbc1fe47164ff31, ouverte/non fusionnée; CI 48859014935 vert. La revue bot est seulement COMMENTED, faute de crédits, pas APPROVE.
+- main 8277e529 : CI 47605401413 SUCCESS; 47796591843 annulé.
+- Coolify preview confirmation 47605476765 (2026-12-06) FAILURE après 60 tentatives; l'ORIGIN effectif était l'ancien `sslip.io` preview, pas le domaine de production. Le champ release est resté vide. Pas de vérification actuelle du domaine public.
+- Le workflow worker planifié 48927953341 s'est conclu SUCCESS mais a sauté le POST parce que SITE_URL/WORKER_TOKEN étaient vides; aucun événement TAKATAK livré. O-12 est bloquant.
+- DNS/TLS : résolution du runner échoue aussi pour les témoins github.com/google.com/cloudflare-dns.com/dns.google; on ne peut pas en déduire NXDOMAIN pour reverscanada.ca. Aucune réponse HTTPS, TLS, release SHA ou /readyz HTTP 200 obtenue. La connexion directe à l'ancien IP de preview a été refusée; cela ne certifie pas l'IP publique actuelle.
+- Google Drive désactivé administrativement; Supabase plugin disponible mais non connecté; aucune base n'a été consultée ou migrée.
+- O-09, O-10, O-11, O-12 requièrent encore l'opérateur. Aucun merge/approve/deploy/reset/secret/migration prod/paiement/courriel/envoi externe/déconnexion/DNS edit/donnée personnelle.
+
+**Prochaine étape sûre :** attendre les opérations owner O-09/O-10/O-11/O-12 et le rétablissement admin de Drive; ensuite relancer la sonde publique d'acceptation. **NOT LIVE-VERIFIED / NOT 100%.**
+
+
 
 ## Handoff de clôture — 2026-12-11 — homepage ES
 

@@ -1,4 +1,20 @@
 # REVERS CANADA — Prioritized task queue
+## Priorité de clôture — recontrôle live du 2026-12-12
+
+| Priorité | Action | État actuel | Déblocage / preuve exigée |
+| --- | --- | --- | --- |
+| P0 | O-09 Coolify runtime | OWNER BLOCKED | configuration runtime exacte dans Coolify par le propriétaire; pas de secret à créer/lire ici |
+| P0 | O-10 Stripe webhook | OWNER BLOCKED | secret de signature dans le compte REVERS et événements configurés par l'opérateur; aucun test live lancé |
+| P0 | O-11 Supabase REVERS | OWNER BLOCKED | accès au projet `cmcbsbjxrrwtmxvcsbsg`, lecture migration history, appliquer seulement les migrations REVERS manquantes après validation; aucune base touchée |
+| P0 | O-12 TAKATAK worker | OWNER BLOCKED | définir URL et token identique dans GitHub Production et Coolify; run planifié 48927953341 prouve que les deux variables GitHub étaient vides et que le workflow a été no-op sans POST |
+| P0 | Acceptation DNS/TLS/served SHA/readyz | NON CERTIFIÉ | DNS du runner non fiable (échoue également sur domaines témoins); obtenir une sonde indépendante qui résout le domaine, vérifie TLS, `/healthz.release` égal au SHA courant et `/readyz` HTTP 200 |
+| P0 | Google Drive MAIN FILE | ADMIN BLOCKED | connecteur DISABLED_BY_ADMIN / NOT_AVAILABLE; pas de synchronisation, pas de contournement |
+| P1 | PR #11 et #12 | Source/test CI verts, non fusionnées | PR #11 head f254c735 (4 checks exact-head verts); PR #12 head d1f3c706 (CI 48859014935 vert); ne pas fusionner pour rien |
+| P1 | Coolify confirmation historique | FAILURE historique, preview seulement | run 47605476765 du 6 déc. après 60 tentatives sans release au preview sslip.io; nouvelle preuve de production requise |
+
+Les vérifications automatiques de code ne remplacent ni les items owner ni la preuve de production. Les deux PR restent ouvertes; aucun merge, approval, déploiement, reset, secret, migration prod, email, paiement, POST externe ou modification DNS.
+
+
 
 ## Mise à jour — 2026-12-11 — ES homepage & validation
 

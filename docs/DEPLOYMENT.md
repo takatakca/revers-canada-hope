@@ -1,4 +1,14 @@
 # REVERS CANADA — Deployment runbook
+## Recontrôle live — 2026-12-12
+
+- Main SHA `8277e52983da022872666afa3e62d5c6d6629e1e`, CI [47605401413](https://github.com/takatakca/revers-canada-hope/actions/runs/47605401413) SUCCESS. PR #11 exact head `f254c73557c7fa92c4e61ab2b6fb22bfa0d95cc1` : runs 48908751792/48908751813 (push), 48908755860/48908755888 (PR) SUCCESS. PR #12 head `d1f3c7068b647c07819ed1336cbc1fe47164ff31`, run 48859014935 SUCCESS.
+- Confirm Coolify [47605476765](https://github.com/takatakca/revers-canada-hope/actions/runs/47605476765) FAILURE le 2026-12-06 après 60 tentatives sur l'ancien origin preview sslip.io; le body /healthz est vide. Ce run n'a pas interrogé https://reverscanada.ca et n'est pas une mesure du site public actuel.
+- Run planifié worker [48927953341](https://github.com/takatakca/revers-canada-hope/actions/runs/48927953341) SUCCESS, mais log : SITE_URL vide, WORKER_TOKEN vide, message outbox not configured, `exit 0` avant POST. Aucun événement livré; O-12 non configuré.
+- DNS : le runner ne résout pas apex/www et ne résout pas non plus github.com/google.com/cloudflare-dns.com/dns.google. C'est une incapacité du résolveur de cet environnement, pas un verdict DNS public. Les demandes HTTPS locales ne fournissent aucun handshake TLS ni HTTP. `/healthz.release`, `/readyz` et le SHA servi sont non vérifiés.
+- Aucun `REVERS_COOLIFY_ORIGIN=https://reverscanada.ca` n'a été présumé ou changé. Pas de dispatch manuel, deploy, DNS change, secret, migration, email ou POST worker effectué.
+- Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE`. O-09 runtime Coolify, O-10 Stripe webhook, O-11 project/migrations Supabase, O-12 worker URL/token restent owner-gated.
+
+
 
 ## Preuve de session — 2026-12-11
 
