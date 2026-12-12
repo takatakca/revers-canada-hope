@@ -132,3 +132,18 @@ Signé : ChatGPT GPT-6 — bilan de reprise, 2026-12-11.
 **Résultat :** CI source validée sur les heads PR contrôlés; annuaire et traduction dans deux PR ouvertes. Acceptance de production non atteinte. Ne pas annoncer LIVE/100 %.
 
 Signé : ChatGPT GPT-6 — reprise de vérification, 2026-12-12.
+
+
+## Acceptation publique indépendante — 2026-12-12
+
+- Sonde read-only ajoutée dans la PR #11, workflow run [48939113505](https://github.com/takatakca/revers-canada-hope/actions/runs/48939113505), exécutée par un runner GitHub indépendant.
+- DNS : apex et www résolvent tous deux vers `209.145.49.63`.
+- TLS : HEAD HTTPS sur apex et www réussit avec validation de certificat par défaut; aucun mode insecure.
+- `/healthz` : `ok: true`, release exactement `8277e52983da022872666afa3e62d5c6d6629e1e`, soit le SHA actuel de `main`.
+- `/readyz` : HTTP **503**, corps `{"ok":false,"service":"reverscanada-web","release":"8277e52983da022872666afa3e62d5c6d6629e1e"}`. L'identité et le TLS de production sont vérifiés; l'application n'est PAS prête.
+- Le code `src/routes/readyz.ts` de main exige `PUBLIC_SITE_URL`, `REVERS_SESSION_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` et un SELECT borné réussi sur `contacts`. Le 503 public ne révèle pas laquelle des conditions échoue; O-09 et/ou O-11 restent owner-gated.
+- Cette sonde ne fait que résolution DNS, HTTPS HEAD et GET; aucun POST, secret, email, paiement, donnée privée ou changement production.
+- Le runner local reste dans un autre état DNS (ne résout pas non plus les domaines témoin); les résultats indépendants GitHub ci-dessus sont la preuve retenue.
+- Aucun merge, approval, déploiement, reset, secret, migration, changement DNS, email, paiement ou déconnexion.
+
+Signé : ChatGPT GPT-6 — preuve publique indépendante, 2026-12-12.
