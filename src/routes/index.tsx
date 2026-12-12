@@ -46,7 +46,7 @@ const pillarSlugs = ["emploi", "numerique", "web", "distance", "ia"] as const;
 export function HomePage() {
   const { lang } = useLang();
   // The dedicated homepage art direction currently has FR/EN editorial copy; keep ES selection usable with an explicit EN fallback.
-  const copy = homeCopy[lang === "fr" ? "fr" : "en"];
+  const copy = homeCopy[lang];
   const [activePillar, setActivePillar] = useState<string>(pillarSlugs[0]);
 
   useEffect(() => {
@@ -77,7 +77,7 @@ export function HomePage() {
       cta: copy.org.streams.housingCta,
       to: "/habitation" as const,
       image: housingImage,
-      alt: lang === "fr" ? "Immeuble résidentiel à Montréal" : "Residential building in Montréal",
+      alt: lang === "fr" ? "Immeuble résidentiel à Montréal" : lang === "es" ? "Edificio residencial en Montreal" : "Residential building in Montréal",
     },
     {
       index: "02",
@@ -87,7 +87,7 @@ export function HomePage() {
       cta: copy.org.streams.foodCta,
       to: "/alimentaire" as const,
       image: foodImage,
-      alt: lang === "fr" ? "Bénévoles préparant une aide alimentaire" : "Volunteers preparing food support",
+      alt: lang === "fr" ? "Bénévoles préparant une aide alimentaire" : lang === "es" ? "Voluntarios preparando ayuda alimentaria" : "Volunteers preparing food support",
     },
     {
       index: "03",
@@ -97,7 +97,7 @@ export function HomePage() {
       cta: copy.org.streams.intlCta,
       to: "/international" as const,
       image: internationalImage,
-      alt: lang === "fr" ? "Aide matérielle internationale" : "International material aid",
+      alt: lang === "fr" ? "Aide matérielle internationale" : lang === "es" ? "Ayuda material internacional" : "International material aid",
     },
   ];
 
