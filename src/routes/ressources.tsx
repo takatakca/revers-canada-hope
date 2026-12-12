@@ -124,6 +124,39 @@ function ResourcesPage() {
                     : "Official steps for reporting custody changes and reviewing Family Allowance information."}
                 </p>
               </a>
+              <a href="https://rvpaternite.org/services-aux-peres/hebergement-pere-enfant-accueil-telephonique-et-en-personne-aux-hommes-en-difficulte/" target="_blank" rel="noopener noreferrer"
+                className="border border-ink/20 p-6 transition hover:border-teal-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-deep">
+                <h3 className="flex items-center gap-2 text-xl font-semibold text-ink">
+                  Maison Oxygène Montréal <ExternalLink className="h-4 w-4" aria-hidden />
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  {lang === "fr"
+                    ? "Hébergement temporaire pour les pères et leurs enfants, accompagnement psychosocial et suivi externe."
+                    : "Temporary accommodation for fathers and their children, psychosocial support and follow-up outside residential care."}
+                </p>
+              </a>
+              <a href="https://www.peres-separes.qc.ca/nos-principaux-services" target="_blank" rel="noopener noreferrer"
+                className="border border-ink/20 p-6 transition hover:border-teal-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-deep">
+                <h3 className="flex items-center gap-2 text-xl font-semibold text-ink">
+                  Pères Séparés inc. <ExternalLink className="h-4 w-4" aria-hidden />
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  {lang === "fr"
+                    ? "Aide et référence par téléphone ou Zoom, groupes de soutien et rencontres individuelles sur rendez-vous. L'adhésion annuelle affichée est de 40 $; confirmez les modalités directement auprès de l'organisme."
+                    : "Phone or Zoom support, peer groups and individual appointments for fathers navigating separation. A $40 annual membership fee is listed; confirm current terms directly with the organization."}
+                </p>
+              </a>
+              <a href="https://www.coopere.ca/services/soutien-individuel/" target="_blank" rel="noopener noreferrer"
+                className="border border-ink/20 p-6 transition hover:border-teal-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-deep">
+                <h3 className="flex items-center gap-2 text-xl font-semibold text-ink">
+                  CooPÈRE Rosemont <ExternalLink className="h-4 w-4" aria-hidden />
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  {lang === "fr"
+                    ? "Soutien individuel gratuit, écoute et références pour les pères; l’organisme ne traite pas les questions juridiques."
+                    : "Free individual support, listening and referrals for fathers; legal questions are outside its service scope."}
+                </p>
+              </a>
             </div>
             <p className="mt-4 text-sm text-muted-foreground">
               {lang === "fr" ? "Ces services sont indépendants de REVERS CANADA. Vérifiez directement les conditions et les délais auprès de chaque organisme." : "These services are independent of REVERS CANADA. Check eligibility and timing with each provider directly."}
