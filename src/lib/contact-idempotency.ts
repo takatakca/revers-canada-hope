@@ -13,18 +13,10 @@ const STORAGE_KEY = "revers_contact_pending_submission_v1";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 let memoryPending: PendingSubmission | null = null;
 
-async function fingerprint(input: ContactFingerprintInput): Promise<string> {
-  const canonical = JSON.stringify({
-    name: input.name.trim(),
-    email: input.email.trim().toLowerCase(),
-    phone: input.phone ?? "",
-    subject: input.subject ?? "",
-    message: input.message,
-    lang: input.lang ?? "fr",
-  });
+async function fingerprint(contact: object): Promise<string> {
   const digest = await globalThis.crypto.subtle.digest(
     "SHA-256",
-    new TextEncoder().encode(canonical),
+    new TextEncoder().encode(JSON.stringify(contact)),
   );
   return Array.from(new Uint8Array(digest), (byte) =>
     byte.toString(16).padStart(2, "0"),
@@ -39,7 +31,20 @@ async function fingerprint(input: ContactFingerprintInput): Promise<string> {
 export async function getContactSubmissionKey(
   input: ContactFingerprintInput,
 ): Promise<string> {
-  const currentFingerprint = await fingerprint(input);
+  const contact = {
+    name: input.name.trim(),
+    email: input.email.trim().toLowerCase(),
+    phone: input.phone ?? "",
+    subject: input.subject ?? "",
+    message: input.message,
+  };
+
+  // Pending keys written before this change also included the UI language.
+  const previousLanguages = new Set(["fr", "en", "es", input.lang ?? "fr"]);
+  const [currentFingerprint, ...previousFingerprints] = await Promise.all([
+    fingerprint(contact),
+    ...Array.from(previousLanguages, (lang) => fingerprint({ ...contact, lang })),
+  ]);
   let pending = memoryPending;
 
   try {
@@ -49,15 +54,18 @@ export async function getContactSubmissionKey(
     // Private browsing/storage restrictions fall back to in-memory retries.
   }
 
-  if (
-    pending?.fingerprint === currentFingerprint &&
-    UUID.test(pending.key)
-  ) {
-    memoryPending = pending;
-    return pending.key;
-  }
+  const previousKey =
+    pending &&
+    UUID.test(pending.key) &&
+    (pending.fingerprint === currentFingerprint ||
+      previousFingerprints.includes(pending.fingerprint))
+      ? pending.key
+      : undefined;
 
-  const next = { fingerprint: currentFingerprint, key: globalThis.crypto.randomUUID() };
+  const next = {
+    fingerprint: currentFingerprint,
+    key: previousKey ?? globalThis.crypto.randomUUID(),
+  };
   memoryPending = next;
   try {
     window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next));
