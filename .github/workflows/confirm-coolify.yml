@@ -70,7 +70,6 @@ jobs:
     timeout-minutes: 3
     env:
       SITE_URL: https://reverscanada.ca
-      EXPECTED_SHA: ${{ github.event.pull_request.base.sha }}
     steps:
       - name: Resolve production hosts
         shell: bash
@@ -89,6 +88,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          EXPECTED_SHA="$(git ls-remote --exit-code "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1)"
+          if [[ ! "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Could not resolve the current repository main SHA."
+            exit 1
+          fi
           printf 'Expected main SHA: %s\n' "$EXPECTED_SHA"
 
           # curl verifies the public TLS certificate by default; no -k/--insecure.
@@ -96,14 +100,18 @@ jobs:
           curl --fail --silent --show-error --location --head --max-time 20 "https://www.reverscanada.ca/" >/dev/null
 
           health="$(curl --fail --silent --show-error --max-time 20 "$SITE_URL/healthz")"
-          printf '%s' "$health" | jq -e --arg sha "$EXPECTED_SHA" '.ok == true and .release == $sha' >/dev/null
-
-          ready_file="$(mktemp)"
-          ready_code="$(curl --silent --show-error --output "$ready_file" --write-out '%{http_code}' --max-time 20 "$SITE_URL/readyz")"
-          if [[ "$ready_code" != "200" ]]; then
-            echo "::error::Production /readyz returned HTTP $ready_code."
-            cat "$ready_file"
+          if ! jq -e --arg sha "$EXPECTED_SHA" '.ok == true and .release == $sha' <<<"$health" >/dev/null; then
+            served="$(jq -r '.release | strings | select(test("^[0-9a-f]{40}$"))' <<<"$health" 2>/dev/null || true)"
+            echo "::error::Production /healthz did not confirm main $EXPECTED_SHA (served: ${served:-unknown})."
             exit 1
           fi
-          jq -e '.ok == true' "$ready_file" >/dev/null
+
+          ready_file="$(mktemp)"
+          trap 'rm -f -- "$ready_file"' EXIT
+          ready_code="$(curl --silent --show-error --output "$ready_file" --write-out '%{http_code}' --max-time 20 "$SITE_URL/readyz")"
+          if [[ "$ready_code" != "200" ]]; then
+            echo "::error::Production serves $EXPECTED_SHA but /readyz returned HTTP $ready_code."
+            exit 1
+          fi
+          jq -e --arg sha "$EXPECTED_SHA" '.ok == true and .release == $sha' "$ready_file" >/dev/null
           echo "Production TLS, main release SHA and /readyz HTTP 200 verified."
