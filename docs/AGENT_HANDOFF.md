@@ -1,4 +1,59 @@
 # REVERS CANADA — Canonical agent handoff
+## Handoff courant — 2026-12-12 — SHA servi prouvé, readiness bloquée
+
+- main : 8277e52983da022872666afa3e62d5c6d6629e1e.
+- PR #11 : ouverte, draft, non fusionnée. HEAD a82c0d29d83b8ec995adfd0a6f6a9c2f0fea91b9. CI push/PR vertes : 48939108527, 48939113424; Postgres push/PR vertes : 48939108530, 48939113410.
+- PR #12 : ouverte/non fusionnée. HEAD note c30a7ac47e9d07a9fed327a89642db90a6c6396f; CI docs-only précédent 48938842262 SUCCESS; resource code/test commit d3690e5b, CI 48858669962 SUCCESS. Description PR mise à jour avec résultats production.
+- Live acceptance : la sonde read-only 48939113505 prouve DNS apex+www vers 209.145.49.63, TLS HTTPS HEAD correct, /healthz release exact main SHA. Elle échoue avec /readyz HTTP 503, corps ok:false/release main SHA. Le site est joignable et sert le SHA correct, mais l'app ne satisfait pas readiness.
+- Le code main src/routes/readyz.ts exige PUBLIC_SITE_URL, REVERS_SESSION_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY et query SELECT contacts réussie. L'échec est masqué à l'endpoint public; O-09 et/ou O-11 requièrent l'opérateur, ne pas deviner ni exposer.
+- Worker run 48927953341 : succès apparent mais les variables URL/token sont vides; garde-fou sort avant POST, aucun event livré; O-12 bloque.
+- O-10 Stripe reste non testé, O-09/O-11/O-12 owner-gated; Drive disabled admin.
+- Aucun merge, approval, deploy, reset, secret, migration DB, payment, email/outbound send, DNS edit, disconnect ou personal-data handling.
+
+Next : Owner vérifie O-09 et O-11 dans les systèmes exacts et active O-12/O-10 selon le handoff. Après preuve autorisée, relancer la même sonde read-only et tests fonctionnels autorisés; garder NOT 100% jusque /readyz HTTP 200 et intégrations testées.
+## Handoff courant — 2026-12-12 — acceptance non certifiée
+
+**Repo:** `takatakca/revers-canada-hope`. **main:** `8277e52983da022872666afa3e62d5c6d6629e1e`.
+
+- PR #11 (brouillon) : head f254c73557c7fa92c4e61ab2b6fb22bfa0d95cc1, ouverte/non fusionnée; quatre contrôles exact-head verts : 48908751792, 48908751813, 48908755860, 48908755888.
+- PR #12 : head d1f3c7068b647c07819ed1336cbc1fe47164ff31, ouverte/non fusionnée; CI 48859014935 vert. La revue bot est seulement COMMENTED, faute de crédits, pas APPROVE.
+- main 8277e529 : CI 47605401413 SUCCESS; 47796591843 annulé.
+- Coolify preview confirmation 47605476765 (2026-12-06) FAILURE après 60 tentatives; l'ORIGIN effectif était l'ancien `sslip.io` preview, pas le domaine de production. Le champ release est resté vide. Pas de vérification actuelle du domaine public.
+- Le workflow worker planifié 48927953341 s'est conclu SUCCESS mais a sauté le POST parce que SITE_URL/WORKER_TOKEN étaient vides; aucun événement TAKATAK livré. O-12 est bloquant.
+- DNS/TLS : résolution du runner échoue aussi pour les témoins github.com/google.com/cloudflare-dns.com/dns.google; on ne peut pas en déduire NXDOMAIN pour reverscanada.ca. Aucune réponse HTTPS, TLS, release SHA ou /readyz HTTP 200 obtenue. La connexion directe à l'ancien IP de preview a été refusée; cela ne certifie pas l'IP publique actuelle.
+- Google Drive désactivé administrativement; Supabase plugin disponible mais non connecté; aucune base n'a été consultée ou migrée.
+- O-09, O-10, O-11, O-12 requièrent encore l'opérateur. Aucun merge/approve/deploy/reset/secret/migration prod/paiement/courriel/envoi externe/déconnexion/DNS edit/donnée personnelle.
+
+**Prochaine étape sûre :** attendre les opérations owner O-09/O-10/O-11/O-12 et le rétablissement admin de Drive; ensuite relancer la sonde publique d'acceptation. **NOT LIVE-VERIFIED / NOT 100%.**
+
+
+
+## Handoff de clôture — 2026-12-11 — homepage ES
+
+**Repo:** takatakca/revers-canada-hope. **PR #11:** feat/smtp-server-only. **PR #12:** agent/revers-resource-directory-20261211.
+
+- **PR #11** est ouverte, draft et non fusionnée. Code/test head validé `02d4e7d55d3319a601b3904997bbd80b2e2a97ef`. REVERS CI push [48908525934](https://github.com/takatakca/revers-canada-hope/actions/runs/48908525934) + PR [48908532972](https://github.com/takatakca/revers-canada-hope/actions/runs/48908532972) SUCCESS, étapes qualité complètes. PostgreSQL push [48908525959](https://github.com/takatakca/revers-canada-hope/actions/runs/48908525959) + PR [48908532983](https://github.com/takatakca/revers-canada-hope/actions/runs/48908532983) SUCCESS, toutes étapes intégration complètes.
+- **Espagnol homepage :** src/content/home.ts — homeCopy.es reprend la structure EN/FR et toutes les sections; src/routes/index.tsx — sélection locale, textes alternatifs ES et metadata browser/Open Graph ES au changement de langue; SiteHeader — labels CTA, menu et compte TAKATAK ES; tests/homepage-spanish-copy.test.mjs — parité de structure, labels et meta.
+- **PR #12** reste ouverte/non fusionnée; head `d1f3c7068b647c07819ed1336cbc1fe47164ff31`; REVERS CI 48859014935 SUCCESS.
+- **Production** : DNS apex/www n'est pas résolu depuis ce runner; curl exit 6 pour racine, /healthz et /readyz. Ne pas conclure que le site est hors ligne sur cette seule observation. SHA actif, TLS et readiness n'ont pas pu être certifiés; aucun deploy tenté.
+- **Drive** : administrativement désactivé (DISABLED_BY_ADMIN / NOT_AVAILABLE), aucune écriture possible; pas de substitut via un autre compte/outil.
+- **Sécurité / autonomie** : aucune approbation, merge, reset, secret, migration de production, transaction, courriel, modification DNS ni données personnelles traitées.
+
+**Prochaine étape :** contrôler CI du commit documentaire courant; actualiser PR #11 description; laisser les PR ouvertes. Publication impossible à certifier sans DNS public, `healthz.release` exact et `readyz` HTTP 200. **NOT LIVE-VERIFIED / NOT 100%.**
+
+
+## Handoff courant — 2026-12-11 (session espagnole)
+
+**Source:** takatakca/revers-canada-hope, PR #11 feat/smtp-server-only; PR #12 reste indépendante.
+
+- **PR #11 :** ouverte, draft, non fusionnée. Code/test SHA 01cbffe043783cb02e9c2e3b78c538a8683963fa. [REVERS CI 48908047975](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047975) SUCCESS (qualité complète); [PostgreSQL 48908047972](https://github.com/takatakca/revers-canada-hope/actions/runs/48908047972) SUCCESS (base de test isolée). Ne pas confondre avec la base opérationnelle.
+- **Travail ES :** src/content/home.ts possède maintenant homeCopy.es complet avec parité structurelle EN; src/routes/index.tsx sélectionne le locale courant; les textes alt des trois volets sont espagnols; src/components/SiteHeader.tsx traduit l'accès, le menu et le compte TAKATAK; tests/homepage-spanish-copy.test.mjs couvre la parité et les libellés.
+- **PR #12 :** ouverte/non fusionnée, head d1f3c7068b647c07819ed1336cbc1fe47164ff31; [REVERS CI 48859014935](https://github.com/takatakca/revers-canada-hope/actions/runs/48859014935) SUCCESS.
+- **Production :** DNS apex et www non résolus par le runner; racine, /healthz, /readyz échouent en curl 6. Le release SHA, TLS et readiness restent non certifiés. Aucun déploiement effectué.
+- **Drive :** statut officiel DISABLED_BY_ADMIN / NOT_AVAILABLE; consigner les notes seulement dans GitHub jusqu'à activation administrateur.
+- **Restrictions tenues :** aucune approbation, merge, déploiement, reset, modification DNS, migration de production, secret, achat, paiement, courriel/session email ou traitement de données personnelles.
+
+**Prochaine étape autonome :** recontrôler le CI après ce commit documentaire et mettre à jour la description de PR #11 avec les résultats verts du SHA final. Les blocages owner restent Coolify/runtime, Stripe, base REVERS/migrations et worker; ne pas tenter d'accès non autorisé. **NOT LIVE-VERIFIED / NOT 100%.**
 
 **Updated:** 2026-10-15. **Repository:** `takatakca/revers-canada-hope`. **Branch:** `main`.
 **Last completed pushed code commit verified at handoff preparation:** `8165bd3bb4476f70ee28aef6550ea55c66f5a154` (recurring ledger). This handoff commit itself follows that SHA; inspect GitHub `main` for actual latest SHA.
@@ -234,3 +289,69 @@ Signed: Taktak.
 - Portée limitée : revue statique ciblée des fichiers `src/lib/contactService.ts`, `src/lib/newsletterService.ts`, `src/lib/newsletter.functions.ts`, `src/routes/api/contact.ts` et `package.json` sur le SHA applicatif `6cd57ae`. Ce n'est pas un audit exhaustif de tous les chemins d'envoi ni un test de production.
 
 — Taktak
+
+
+
+## Current verified handoff — 2026-12-08 02:08 EST
+
+- Active branch: feat/smtp-server-only; current code batch SHA before documentation sync: 403d75cc6d5897a95b9eda32b60c46189187ec4f. Main remains 8277e52983da022872666afa3e62d5c6d6629e1e. No merge or deployment authorized or performed.
+- Contact idempotency implemented: browser creates one UUID for a canonical submission fingerprint, stores only SHA-256 fingerprint + UUID in sessionStorage (no form content), reuses it across retries, and generates a new key if the content changes. API persists submission_key, handles unique conflict by returning the existing contact without repeating outbox/SMTP side effects. Supabase generated types updated.
+- Migration 20261208010000_contact_submission_key.sql adds nullable UUID contacts.submission_key and unique (source, submission_key). It has NOT been applied to the operational REVERS database. Supabase project ref cmcbsbjxrrwtmxvcsbsg is absent from the connected Supabase project list; do not apply it to another project. Owner O-09/O-11 remain.
+- Isolated PostgreSQL 17 integration workflow added. Initial run 48008783282 applied base + idempotency migrations and passed 4/4 tests (contact row retention, newsletter consent retention, retry uniqueness/new submission, HMAC unsubscribe state persistence). Tests were strengthened afterward to call the real SMTP transport functions with a mocked failing transport; rerun on the newest SHA is pending. Latest workflow runs on SHA 403d75c: REVERS CI 48011233329 queued; PostgreSQL integration 48011233333 pending. Do not claim latest CI green until both complete.
+- HMAC unit test remains previously certified on e9461ec CI 47912506291 (24/24); current latest CI rerun pending.
+- SMTP: Nodemailer TLS server transport; Resend absent from package.json/package-lock and Mongo/Mongoose absent from those dependency files. SMTP delivery is only simulated; production SMTP variables and real delivery remain unverified. No real secret or real email used.
+- Essential language work: always-visible FR/EN/ES selector; browser-language default; remembered selection; Spanish essential nav/contact/donation/newsletter/privacy strings. Cookie-consent banner/settings added; no optional analytics/advertising tools are enabled, and third-party Google Fonts requests were removed. Privacy policy has FR/EN/ES content, names Pierre Lévesque, declares purposes and rights-request path. Exact record-retention periods still need owner/legal confirmation; rights-request identity verification and fulfilment have not been end-to-end verified.
+- Welcome signup popup added with no invented discount amount. Project notes contain no confirmed discount amount; amount/offer terms remain owner input. Popup suppresses users with an authenticated REVERS TAKATAK session or a remembered registered flag; legacy registered users who are logged out on a new browser are not yet authoritatively recognized. Do not claim the never-show-existing-client rule fully certified.
+- Help bubble added and hides when call/submit/primary CTA elements approach the bottom action zone. Actual mobile-device overlap/accessibility testing remains outstanding.
+- Production LIVE: /healthz and /readyz could not be fetched by the web endpoint; current production SHA/readiness are NOT certified. Coolify runtime keys O-09 and production migrations O-11 remain owner actions. No production migration, merge, or deployment performed.
+- Competitor review: official CHIP site reviewed; its mortgage calculator, eligibility, estimate and guided mortgage process are relevant only if REVERS is actually competing in home-equity lending. CHIP is not a direct competitor to a community family-support organization; sector relevance must be confirmed before adopting product features.
+- Next: wait for latest REVERS CI + PostgreSQL integration runs on current branch head; fix any failures; create a draft PR for review (do not merge); update this handoff after completed checks; owner supplies correct REVERS Supabase/Coolify configuration and retention schedule; then perform authorized live rights, cookie, mobile and production health checks.
+
+
+2026-12-08 PR #11 opened as DRAFT (https://github.com/takatakca/revers-canada-hope/pull/11), base main 8277e529, head feat/smtp-server-only d3d37e7. Not merged. REVERS CI 48011892138 queued; PostgreSQL integration 48011892150 pending. Tests strengthened to mock the actual Nodemailer transport in both contact and newsletter paths; do not reuse the earlier 4/4 result as certification of this newer test revision.
+
+
+## Current agent handoff — 2026-12-11
+
+Active repository: takatakca/revers-canada-hope.
+
+### Completed source/CI work
+
+- PR [#11](https://github.com/takatakca/revers-canada-hope/pull/11) remains draft/open/unmerged, branch feat/smtp-server-only, head e0a8d60d7aafd9685d6e25ff239ab373fb54be9e.
+- Fixed three-language TypeScript errors by typing newsletter/donation helpers with Lang, passing the selected language through to the server, allowing es in donation server validation and using explicit English fallback for the FR/EN-only homepage editorial copy.
+- Fixed Prettier errors in tests/postgres-retention.test.mjs without applying a repository-wide formatting change.
+- [REVERS CI run 48802830633](https://github.com/takatakca/revers-canada-hope/actions/runs/48802830633) SUCCESS: dependency install, migration verification, TypeScript, lint, Node tests, Nitro build and production artifact validation.
+- [PostgreSQL integration run 48802830629](https://github.com/takatakca/revers-canada-hope/actions/runs/48802830629) SUCCESS: isolated PostgreSQL 17 test role/schema/migration, uniqueness, SMTP failure retention and HMAC unsubscribe.
+- PR [#12](https://github.com/takatakca/revers-canada-hope/pull/12) remains open/unmerged, with verified Montréal resource cards and test assertions. Head 8a93eb985bb7cdef754fc4a9bb6dcd7019d9c2b4; [CI run 48801538896](https://github.com/takatakca/revers-canada-hope/actions/runs/48801538896) SUCCESS.
+
+### Production status and blockers
+
+- Current public DNS could not resolve reverscanada.ca from this session; the site root, /healthz and /readyz were not retrievable. Production release SHA, TLS and readiness remain unverified.
+- The most recent dated project/Drive record (2026-11-04) reported /healthz release 91c6618 and /readyz HTTP 503. This is historical, not fresh proof.
+- O-09 (Coolify runtime settings/secrets), O-10 (Stripe webhook signing secret/events), O-11 (verify/apply only missing REVERS migrations in the exact operational project) and O-12 (worker secret and production URL/origin) remain owner actions.
+- Operational Supabase ref cmcbsbjxrrwtmxvcsbsg was not available in the connected project list. Do not run any REVERS migration on a TAKATAK, ALKAO or FESTI ICE database.
+- SMTP delivery has not been exercised with production credentials. PostgreSQL integration uses isolated test data and a deliberately failing/mocked SMTP transport; it does not send any email.
+- Exact retention period, legal/privacy review, rights-request fulfilment, mobile QA, real Stripe/TAKATAK and restricted-support tests are incomplete.
+
+### Guardrails observed
+
+No email, SMS, customer message, payment, purchase, refund, production database change, production configuration change, DNS change, merge, deployment, reset or destructive action was performed. No secrets were accessed or changed.
+
+Next action: owner completes O-09/O-10/O-11, then verify /healthz.release and /readyz at the real production domain, complete O-12, and run C-08. Review/merge PRs only with Matt's explicit decision. Google Drive MAIN FILE sync remains pending because the Drive connector was disabled/unavailable in this session.
+
+
+
+## Signed continuation — 2026-12-11 (after additional resource verification)
+
+- PR #12 [Add verified Montréal father-support resources](https://github.com/takatakca/revers-canada-hope/pull/12) remains open/unmerged. Current head: `d1f3c7068b647c07819ed1336cbc1fe47164ff31`; its final commit changes only the signed audit note.
+- The resource-directory implementation commit `d3690e5b594a96dcd331285d653b5de3a338c88c` passed [REVERS CI run 48858669962](https://github.com/takatakca/revers-canada-hope/actions/runs/48858669962): install, migration verification, TypeScript, lint, unit tests, build and output validation all succeeded.
+- Updated the Pères Séparés inc. FR/EN card to disclose the organization's published annual membership fee of **$40** and advise users to confirm current terms directly; the regression test asserts both language disclosures. Source: https://www.peres-separes.qc.ca/nos-principaux-services.
+- Re-opened and rechecked the Maison Oxygène Montréal and CooPÈRE official service pages. Their descriptions remain limited to services those pages list.
+- PR #11 remains open/draft/unmerged at `23349cf139069b9c60bf6fc232d3c76b7deb4434`; its latest code/notes CI and PostgreSQL integration runs 48803454600 and 48803454603 succeeded. No approval was submitted.
+- GitHub has no open issues for this repository in the latest search.
+- Live verification was repeated from browser and terminal. DNS for `reverscanada.ca` and `www.reverscanada.ca` did not resolve; requests to site root, `/healthz` and `/readyz` failed before HTTP. Production release SHA/readiness remain **unverified**, not declared offline.
+- Google Drive integration search returned `DISABLED_BY_ADMIN` / `NOT_AVAILABLE`; no Drive write or workaround was possible. GitHub notes are signed, but Drive synchronization is still outstanding.
+- An automated PR #12 review was skipped because organization extra-usage credits were unavailable. No credits or payment were purchased; no review approval or merge was submitted.
+- No email/SMS, purchase/payment, secret access/change, production database/migration, personal-data handling, disconnect, reset, DNS change, merge or deployment was performed.
+
+Signed: ChatGPT GPT-6 — continuation audit, 2026-12-11.

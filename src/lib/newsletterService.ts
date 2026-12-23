@@ -1,9 +1,10 @@
 import { sanitizeText, validateEmail, FIELD_LIMITS } from "./validation";
 import { submitNewsletterSignup } from "./newsletter.functions";
+import type { Lang } from "@/i18n/translations";
 
 export type NewsletterInput = {
   email: string;
-  lang?: "fr" | "en";
+  lang?: Lang;
   consent: boolean;
 };
 
@@ -20,7 +21,7 @@ export async function saveNewsletterInterest(input: NewsletterInput): Promise<Ne
   }
   try {
     return await submitNewsletterSignup({
-      data: { email, lang: input.lang === "en" ? "en" : "fr", consent: true },
+      data: { email, lang: input.lang ?? "fr", consent: true },
     });
   } catch {
     return { ok: false, saved: false, error: "save_failed" };

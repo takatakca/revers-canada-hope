@@ -45,8 +45,46 @@ const pillarSlugs = ["emploi", "numerique", "web", "distance", "ia"] as const;
 
 export function HomePage() {
   const { lang } = useLang();
+  // Homepage editorial content is fully localized in French, English and Spanish.
   const copy = homeCopy[lang];
   const [activePillar, setActivePillar] = useState<string>(pillarSlugs[0]);
+
+  useEffect(() => {
+    const metadata = {
+      fr: {
+        title: "REVERS CANADA — RêvPÈRE : emploi et autonomie",
+        description:
+          "RêvPÈRE accompagne les pères de Montréal vers l'emploi, l'autonomie numérique, le Web, le télétravail et l'intelligence artificielle.",
+        socialDescription:
+          "Aider un père à se remettre debout, c'est aussi aider ses enfants à avancer.",
+      },
+      en: {
+        title: "REVERS CANADA — RêvPÈRE: employment and independence",
+        description:
+          "RêvPÈRE supports fathers in Montréal with employment, digital skills, web, remote work and artificial intelligence.",
+        socialDescription:
+          "Helping a father get back on his feet also helps his children move forward.",
+      },
+      es: {
+        title: "REVERS CANADA — RêvPÈRE: empleo y autonomía",
+        description:
+          "RêvPÈRE acompaña a los padres de Montreal hacia el empleo y la autonomía digital mediante informática, web, teletrabajo e inteligencia artificial.",
+        socialDescription:
+          "Ayudar a un padre a ponerse de pie también ayuda a sus hijos a salir adelante.",
+      },
+    }[lang];
+
+    document.title = metadata.title;
+    document
+      .querySelector<HTMLMetaElement>('meta[name="description"]')
+      ?.setAttribute("content", metadata.description);
+    document
+      .querySelector<HTMLMetaElement>('meta[property="og:title"]')
+      ?.setAttribute("content", metadata.title);
+    document
+      .querySelector<HTMLMetaElement>('meta[property="og:description"]')
+      ?.setAttribute("content", metadata.socialDescription);
+  }, [lang]);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
@@ -76,7 +114,7 @@ export function HomePage() {
       cta: copy.org.streams.housingCta,
       to: "/habitation" as const,
       image: housingImage,
-      alt: lang === "fr" ? "Immeuble résidentiel à Montréal" : "Residential building in Montréal",
+      alt: lang === "fr" ? "Immeuble résidentiel à Montréal" : lang === "es" ? "Edificio residencial en Montreal" : "Residential building in Montréal",
     },
     {
       index: "02",
@@ -86,7 +124,7 @@ export function HomePage() {
       cta: copy.org.streams.foodCta,
       to: "/alimentaire" as const,
       image: foodImage,
-      alt: lang === "fr" ? "Bénévoles préparant une aide alimentaire" : "Volunteers preparing food support",
+      alt: lang === "fr" ? "Bénévoles préparant une aide alimentaire" : lang === "es" ? "Voluntarios preparando ayuda alimentaria" : "Volunteers preparing food support",
     },
     {
       index: "03",
@@ -96,7 +134,7 @@ export function HomePage() {
       cta: copy.org.streams.intlCta,
       to: "/international" as const,
       image: internationalImage,
-      alt: lang === "fr" ? "Aide matérielle internationale" : "International material aid",
+      alt: lang === "fr" ? "Aide matérielle internationale" : lang === "es" ? "Ayuda material internacional" : "International material aid",
     },
   ];
 

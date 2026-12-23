@@ -1,5 +1,5 @@
 /**
- * Homepage editorial copy (FR/EN).
+ * Homepage editorial copy (FR/EN/ES).
  * Kept separate from the global translations file so the homepage art direction
  * can evolve without touching shared navigation / form strings.
  */
@@ -458,4 +458,231 @@ export const homeCopy = {
       ctaSecondary: "Contact us",
     },
   },
-} satisfies Record<"fr" | "en", unknown>;
+
+
+  es: {
+    hero: {
+      eyebrow: "Programa comunitario RêvPÈRE · Montreal",
+      titleA: "Recupera tu lugar.",
+      titleB: "Recobra tu autonomía.",
+      subtitle:
+        "RêvPÈRE acompaña a los padres en su camino hacia el empleo y la autonomía digital mediante herramientas concretas: informática, web, trabajo a distancia e inteligencia artificial.",
+      human:
+        "Ayudar a un padre a ponerse de pie también ayuda a sus hijos a salir adelante.",
+      ctaPrimary: "Iniciar mi recorrido",
+      ctaSecondary: "Descubrir RêvPÈRE",
+      ctaQuiet: "Necesito un recurso",
+      imageAlt:
+        "Un padre recibe el acompañamiento de un trabajador comunitario frente a un ordenador portátil en un centro comunitario",
+    },
+    signage: ["Empleo", "Competencias digitales", "Web", "Teletrabajo", "IA", "Autonomía"],
+    shift: {
+      label: "La realidad",
+      titleA: "El mundo laboral",
+      titleB: "ha cambiado.",
+      lead: "Buscar empleo hoy exige mucho más que entregar un currículum.",
+      items: [
+        "Solicitudes en línea",
+        "PDF",
+        "Correo electrónico",
+        "Teams",
+        "Zoom",
+        "LinkedIn",
+        "Formularios digitales",
+        "Servicios gubernamentales en línea",
+        "Inteligencia artificial",
+      ],
+      close: "RêvPÈRE ayuda a los padres a superar esta nueva barrera.",
+      imageAlt: "Taller comunitario en el que un padre prepara su currículum",
+    },
+    pillarsIntro: {
+      label: "Los cinco pilares de RêvPÈRE",
+      title: "Un recorrido, cinco competencias.",
+    },
+    pillars: [
+      {
+        n: "01",
+        key: "emploi",
+        nav: "Empleo",
+        title: "Encontrar el camino de vuelta al trabajo.",
+        lead: "Recuperar la confianza al leer una oferta de empleo, acudir a una entrevista o rellenar un formulario.",
+        items: [
+          "Currículum",
+          "Carta de presentación",
+          "Búsqueda de empleo",
+          "Entrevista",
+          "Regreso al trabajo",
+          "Cambio de profesión",
+          "Formación",
+          "Proyecto profesional",
+        ],
+        cta: "Descubrir RêvPÈRE Empleo",
+        imageAlt: "Un hombre redacta su currículum en un centro de empleo",
+      },
+      {
+        n: "02",
+        key: "numerique",
+        nav: "Competencias digitales",
+        title: "Desenvolverse con autonomía frente a un ordenador.",
+        lead: "Aprender lo básico sin juicios y al ritmo de cada persona.",
+        items: [
+          "Correo electrónico",
+          "Documentos",
+          "PDF",
+          "Word",
+          "Excel",
+          "Drive",
+          "OneDrive",
+          "Formularios",
+          "Ciberseguridad",
+        ],
+        cta: "Descubrir RêvPÈRE Competencias digitales",
+        imageAlt: "Las manos de una persona participante sobre un teclado durante un taller de informática",
+      },
+      {
+        n: "03",
+        key: "web",
+        nav: "Web",
+        title: "Comprender la web en lugar de limitarse a padecerla.",
+        lead: "Navegar, buscar, verificar y presentarse en línea sin sentirse perdido.",
+        items: [
+          "Navegador",
+          "Búsqueda",
+          "LinkedIn",
+          "Portafolio",
+          "Formación",
+          "Servicios en línea",
+        ],
+        cta: "Descubrir RêvPÈRE Web",
+        imageAlt: "Dos hombres consultan juntos un navegador web en un portátil",
+      },
+      {
+        n: "04",
+        key: "distance",
+        nav: "Teletrabajo",
+        title: "Estar preparado para el trabajo de hoy.",
+        lead: "Una entrevista por videoconferencia nunca debería ser un obstáculo.",
+        items: [
+          "Teams",
+          "Zoom",
+          "Meet",
+          "Outlook",
+          "Calendario",
+          "Compartir pantalla",
+          "Documentos colaborativos",
+          "Organización",
+        ],
+        cta: "Descubrir RêvPÈRE Teletrabajo",
+        imageAlt: "Un padre participa en una videollamada desde su cocina",
+      },
+      {
+        n: "05",
+        key: "ia",
+        nav: "IA",
+        title: "Convertir la inteligencia artificial en una herramienta de autonomía.",
+        lead: "No es una moda: es una herramienta para resolver problemas reales.",
+        items: [
+          "Mañana tengo una entrevista.",
+          "Necesito mejorar mi currículum.",
+          "No entiendo esta carta.",
+          "Tengo que enviar un correo profesional.",
+          "Quiero aprender algo nuevo.",
+        ],
+        cta: "Descubrir RêvPÈRE IA",
+        imageAlt: "Un hombre concentrado frente a un ordenador portátil",
+      },
+    ],
+    method: {
+      label: "Nuestro método",
+      chapters: [
+        {
+          n: "01",
+          title: "Enseñamos",
+          items: ["Empleo", "Informática", "Web", "Teletrabajo", "IA"],
+          body: "",
+        },
+        {
+          n: "02",
+          title: "Acompañamos",
+          items: [],
+          body: "Comprender la situación. Identificar los obstáculos. Preparar los próximos pasos.",
+        },
+        {
+          n: "03",
+          title: "Conectamos",
+          items: [],
+          body: "Cuando una necesidad supera nuestra experiencia, ayudamos al padre a encontrar el recurso adecuado.",
+        },
+      ],
+    },
+    resources: {
+      titleA: "Necesito ayuda.",
+      titleB: "¿Adónde puedo acudir?",
+      placeholder: "Describa lo que necesita…",
+      cta: "Encontrar un recurso",
+      examples: [
+        "Separación",
+        "Protección de la infancia",
+        "Vivienda",
+        "Salud mental",
+        "Asesoría jurídica",
+        "Inmigración",
+        "Adicciones",
+      ],
+      note: "El directorio de RêvPÈRE reúne organizaciones de toda el área metropolitana de Montreal. No sustituimos esos servicios: ayudamos a las personas a acceder a ellos.",
+    },
+    community: {
+      label: "Comunidad",
+      title: "Ser padre también significa crear momentos que importan.",
+      body: "Cocinar, parques, deportes, informática y actividades familiares: oportunidades sencillas para reconectar con sus hijos y romper el aislamiento.",
+      cta: "Ver la vida comunitaria",
+      alts: [
+        "Un padre y su hijo cocinan juntos",
+        "Un padre y su hijo en un parque de Montreal",
+        "Taller comunitario de informática",
+      ],
+    },
+    org: {
+      label: "Organización",
+      title: "REVERS CANADA",
+      body: "RêvPÈRE es nuestro programa comunitario para padres. REVERS CANADA también desarrolla otras líneas de apoyo para responder a necesidades esenciales.",
+      streams: {
+        housingLabel: "Programa de REVERS CANADA",
+        housingTitle: "Construir estabilidad también importa.",
+        housingBody:
+          "La vivienda sigue siendo la primera condición para una recuperación duradera. Estamos desarrollando esta línea junto con socios locales.",
+        housingCta: "Descubrir el programa de vivienda",
+        foodLabel: "Programa de REVERS CANADA",
+        foodTitle: "Apoyo concreto cuando una familia lo necesita.",
+        foodBody:
+          "Seguridad alimentaria, ayuda de emergencia y redistribución: apoyo directo, sin trámites innecesarios.",
+        foodCta: "Descubrir la ayuda alimentaria",
+        intlLabel: "Misión de REVERS CANADA",
+        intlTitle: "Nuestro compromiso también puede cruzar fronteras.",
+        intlBody:
+          "Donaciones en especie: medicamentos, ropa y suministros para comunidades y animales.",
+        intlCta: "Descubrir el programa internacional",
+      },
+    },
+    partners: {
+      label: "Socios",
+      title: "Los problemas complejos se resuelven en red.",
+      body: "No pretendemos sustituir a las organizaciones existentes. Queremos ser el punto de entrada que conecta a cada persona con el servicio adecuado, en el momento oportuno.",
+      categories: [
+        "Organizaciones",
+        "Empresas",
+        "Municipios",
+        "Fundaciones",
+        "Formadores",
+        "Empleadores",
+      ],
+      cta: "Crear una alianza",
+    },
+    final: {
+      title: "Cada recorrido comienza con un primer paso.",
+      body: "Tanto si busca empleo, quiere ganar autonomía con la tecnología o simplemente no sabe por dónde empezar, RêvPÈRE puede ayudarle a identificar el siguiente paso.",
+      ctaPrimary: "Iniciar mi recorrido",
+      ctaSecondary: "Contactarnos",
+    },
+  },
+} satisfies Record<"fr" | "en" | "es", unknown>;

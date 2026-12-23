@@ -110,13 +110,18 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-4 whitespace-nowrap 2xl:gap-5">
-          <button
-            onClick={() => setLang(lang === "fr" ? "en" : "fr")}
-            className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/60 transition hover:text-white"
-            aria-label="Toggle language"
+          <label className="sr-only" htmlFor="site-language">Language / Langue / Idioma</label>
+          <select
+            id="site-language"
+            value={lang}
+            onChange={(event) => setLang(event.target.value as "fr" | "en" | "es")}
+            className="w-[4.5rem] bg-transparent text-[12px] font-semibold uppercase tracking-[0.12em] text-white outline-offset-4"
+            aria-label="Language / Langue / Idioma"
           >
-            {lang === "fr" ? "FR / en" : "fr / EN"}
-          </button>
+            <option value="fr" className="bg-ink text-white">FR</option>
+            <option value="en" className="bg-ink text-white">EN</option>
+            <option value="es" className="bg-ink text-white">ES</option>
+          </select>
           <Link
             to="/contact"
             className="hidden text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70 transition hover:text-white md:inline"
@@ -133,12 +138,12 @@ export function SiteHeader() {
             to="/revpere"
             className="hidden bg-[color:var(--leaf)] px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[color:var(--teal-deep)] sm:inline-block 2xl:px-6"
           >
-            {lang === "fr" ? "Commencer" : "Get started"}
+            {lang === "fr" ? "Commencer" : lang === "es" ? "Comenzar" : "Get started"}
           </Link>
           <button
             className="-mr-2 p-2 text-white xl:hidden"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
+            aria-label={lang === "es" ? "Menú" : "Menu"}
             aria-expanded={open}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -195,7 +200,7 @@ export function SiteHeader() {
               href="/api/auth/takatak/start"
               className="mt-3 block border border-white/25 px-6 py-4 text-center text-[13px] font-semibold uppercase tracking-[0.16em] text-white/85"
             >
-              {lang === "fr" ? "Compte TAKATAK" : "TAKATAK account"}
+              {lang === "fr" ? "Compte TAKATAK" : lang === "es" ? "Cuenta TAKATAK" : "TAKATAK account"}
             </a>
             <Link
               to="/donate"

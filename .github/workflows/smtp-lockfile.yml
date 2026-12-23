@@ -1,0 +1,30 @@
+name: SMTP lockfile validation
+on:
+  push:
+    branches: [feat/smtp-server-only]
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/smtp-lockfile.yml
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies and reject lockfile drift
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify lockfile is unchanged
+        run: git diff --exit-code -- package.json package-lock.json
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
