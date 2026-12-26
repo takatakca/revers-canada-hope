@@ -1,4 +1,9 @@
 # REVERS CANADA — Prioritized task queue
+
+## Priorité du 26 décembre 2026
+
+Avant toute fusion qui déclenche Coolify, confirmer la stabilité de VPS2. Le responsable de la base doit vérifier la migration `20261208010000_contact_submission_key` et la contrainte unique sur `(source, submission_key)`. Vérifier également la configuration prévue en O-09. Après publication autorisée, comparer les deux réponses publiques au SHA complet de main.
+
 ## Nouvelle priorité — acceptation externe prouvée, readiness bloque (2026-12-12)
 
 | Priorité | Élément | État | Déblocage / preuve exigée |

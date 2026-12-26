@@ -1,4 +1,9 @@
 # REVERS CANADA — Canonical agent handoff
+
+## Relève du 26 décembre 2026 après la fusion de #14
+
+La CI de main a réussi sur `c85d9f27`. Le contrôle [51892802393](https://github.com/takatakca/revers-canada-hope/actions/runs/51892802393) a pris fin après 44 tentatives sur l’ancienne adresse de prévisualisation. Les deux points de contrôle publics servent encore `7d7d5510`. Suspendre la publication automatique tant que VPS2 reste instable. Voir [la procédure de vérification](DEPLOYMENT.md).
+
 ## Handoff courant — 2026-12-12 — SHA servi prouvé, readiness bloquée
 
 - main : 8277e52983da022872666afa3e62d5c6d6629e1e.

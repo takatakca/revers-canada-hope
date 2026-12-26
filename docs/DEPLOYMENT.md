@@ -1,4 +1,11 @@
 # REVERS CANADA — Deployment runbook
+
+## Contrôle après publication du 26 décembre 2026
+
+La tâche `confirm` interroge par défaut `https://reverscanada.ca` pendant quinze minutes au maximum, hors dernière requête en cours. Si `REVERS_COOLIFY_ORIGIN` désigne un autre hôte, vérifier séparément le domaine public. Pour chaque URL, exiger HTTP 200, `ok=true`, le service `revers-canada-web` et le SHA complet de la version attendue sur `/healthz` et `/readyz`.
+
+La requête HEAD de disponibilité vérifie les colonnes du formulaire sans lire de fiches. Elle ne valide ni le droit d’écriture ni la contrainte unique. Une réponse négative demande une vérification de la configuration et de la base par leur responsable.
+
 ## Dernière acceptation publique — 2026-12-12
 
 - Read-only GitHub Actions 48939113505 : DNS apex/www résolus vers 209.145.49.63; HTTPS root HEAD sur apex et www passe validation TLS; /healthz fournit ok:true et release=8277e52983da022872666afa3e62d5c6d6629e1e, identique à main.

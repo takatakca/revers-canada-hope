@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { contactSchemaReady } from "@/lib/contact-readiness";
 import { releaseSha } from "@/lib/release";
 
 function configured(value: string | undefined): boolean {
@@ -17,12 +18,7 @@ async function isOperationalDatabaseReady(): Promise<boolean> {
 
   try {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin
-      .from("contacts")
-      .select("id")
-      .limit(1)
-      .abortSignal(AbortSignal.timeout(3_500));
-    return !error;
+    return await contactSchemaReady(supabaseAdmin);
   } catch {
     return false;
   }
