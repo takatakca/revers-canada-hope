@@ -1,4 +1,9 @@
 # REVERS CANADA — Project status
+
+## Production au 26 décembre 2026, vers 03 h 12 HNE
+
+Sur `https://reverscanada.ca`, `/healthz` répond `ok=true` et `/readyz` répond `ok=false`. Les deux réponses identifient `revers-canada-web` et la version `7d7d5510798e8eaa76ad6c448eac969042d3d1a5`. Le commit de #14, `c85d9f27d33a5442a4a51e62cacee9064ad0f151`, reste à publier. La réponse publique ne révèle pas la cause de l’indisponibilité.
+
 ## Preuve d'acceptation publique — 2026-12-12 (runner GitHub, lecture seule)
 
 - PR #11 head de la sonde : a82c0d29d83b8ec995adfd0a6f6a9c2f0fea91b9. CI push 48939108527 SUCCESS et PR 48939113424 SUCCESS. PostgreSQL push 48939108530 et PR 48939113410 SUCCESS.

@@ -1,10 +1,7 @@
 name: Confirm REVERS CANADA on Coolify
 
-# Coolify (application reverscanada, server vps2) builds main itself on every push.
-# This workflow uploads nothing: once REVERS CI passes for a push to main, it waits until the
-# Coolify origin reports that exact commit on /healthz (Coolify supplies SOURCE_COMMIT).
-# The repository variable REVERS_COOLIFY_ORIGIN overrides the origin; set it to
-# https://reverscanada.ca once the domain is released to Coolify, and /readyz must then be 200.
+# Main deploys independently. Verify the public release and readiness without publishing.
+# An explicit REVERS_COOLIFY_ORIGIN must satisfy the same checks as the default domain.
 on:
   workflow_run:
     workflows: ["REVERS CI"]
@@ -29,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      ORIGIN: ${{ vars.REVERS_COOLIFY_ORIGIN || 'http://awgyeyiknkiq2vwshfdlg3f6.209.145.49.63.sslip.io' }}
+      ORIGIN: ${{ vars.REVERS_COOLIFY_ORIGIN || 'https://reverscanada.ca' }}
       RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
       # A newer push to main ends the wait without failing: its own CI run confirms the newer build.
@@ -37,27 +34,41 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for attempt in $(seq 1 60); do
-            current="$(git ls-remote --exit-code "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1)"
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          probe() {
+            local endpoint="$1" code
+            if ! code="$(curl --silent --show-error --max-time 12 --output "$RUNNER_TEMP/revers-$endpoint.json" \
+              --write-out '%{http_code}' "${ORIGIN%/}/$endpoint?release=$RELEASE_SHA")"; then
+              echo "Transport failure on /$endpoint."
+              return 1
+            fi
+            echo "/$endpoint HTTP $code"
+            [[ "$code" == 200 ]] && jq -es --arg sha "$RELEASE_SHA" '
+              length == 1 and (.[0] | .service == "revers-canada-web" and .ok == true and .release == $sha)
+            ' "$RUNNER_TEMP/revers-$endpoint.json" >/dev/null
+          }
+
+          # Bound elapsed time, including network calls, below the 20-minute job limit.
+          deadline=$((SECONDS + 900))
+          while (( SECONDS < deadline )); do
+            current="$(timeout 15s git ls-remote --exit-code "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1)"
+            [[ "$current" =~ ^[0-9a-f]{40}$ ]] || exit 1
             if [[ "$current" != "$RELEASE_SHA" ]]; then
-              echo "::notice::main moved on to ${current}; its own CI run confirms the newer build."
+              echo "::notice::Superseded by $current. No production confirmation for $RELEASE_SHA."
               exit 0
             fi
-            health="$(curl -fsS --max-time 15 "${ORIGIN}/healthz?release=${RELEASE_SHA}" 2>/dev/null || true)"
-            if jq -e --arg sha "$RELEASE_SHA" '.ok == true and .release == $sha' <<<"$health" >/dev/null 2>&1; then
-              ready="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "${ORIGIN}/readyz" || true)"
-              if [[ "$ORIGIN" == "https://reverscanada.ca" && "$ready" != "200" ]]; then
-                echo "::error::Production serves ${RELEASE_SHA} but /readyz answered HTTP ${ready}."
+            if probe healthz; then
+              if ! probe readyz; then
+                echo "::error::/healthz serves $RELEASE_SHA but /readyz did not confirm readiness on that release."
                 exit 1
               fi
-              echo "Coolify serves ${RELEASE_SHA} at ${ORIGIN} (/readyz HTTP ${ready})."
+              echo "Both endpoints confirmed $RELEASE_SHA."
               exit 0
             fi
-            served="$(jq -r '.release // "none"' <<<"$health" 2>/dev/null || echo none)"
-            echo "Attempt ${attempt}/60: ${ORIGIN} serves ${served}, waiting for ${RELEASE_SHA}."
+            echo "Waiting for $RELEASE_SHA on /healthz."
             sleep 15
           done
-          echo "::error::${ORIGIN} did not serve ${RELEASE_SHA} within 15 minutes. Check the reverscanada deployment in Coolify."
+          echo "::error::/healthz did not confirm $RELEASE_SHA within 15 minutes."
           exit 1
 
   # Read-only production acceptance probe for PR #11. It sends only HTTPS GET/HEAD

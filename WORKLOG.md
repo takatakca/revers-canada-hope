@@ -1,3 +1,5 @@
+2026-12-26 | Codex | codex/revers-readiness-20261226 → suite #14 | bloqué en production | Contrôle des colonnes du formulaire et de la version publique. Tests locaux ciblés réussis. | Attendre la stabilité de VPS2 et la confirmation de la migration par le responsable de la base.
+
 2026-12-25 | KLEAN (Queue C) | klean/xss-qx66-20261225 | PR, gate Coolify | GHSA-qx66-fv34-fjm8 : react-start 1.168.60; typecheck/lint/tests/build OK | fusion = déploiement Coolify (VPS2 injoignable) : retenue
 
 2026-12-20 | ChatGPT GPT-6 (signé) | feat/smtp-server-only → PR #11 | PR #11, preuve Chromium isolée | Paramètres des témoins : le dialogue natif reçoit le focus au clavier, bloque les commandes derrière lui, se ferme avec Échap et rend le focus au bouton. Le retrait persiste et la fermeture simple conserve le choix. Régression reproduite sur le blob 0f5ed857 puis corrigée sur f8ccc51f. | Attendre les contrôles exacts de la PR et la preuve de disponibilité et de SMTP déjà requise avant livraison.
