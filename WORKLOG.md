@@ -1,3 +1,7 @@
+2026-12-31 | KLEAN (Claude) | claude/audit-fix-20261230 → PR brouillon | repris après libération ; 30 réussis, 4 ignorés + PG16 4/4 ; typecheck, lint, build OK ; audit 10 (0 critique, 8 high) | Fusion = déploiement : accord explicite requis.
+
+2026-12-30 | Claude (cloud) | claude/audit-fix-20261230 | done, non fusionnée | npm audit fix sans rupture (package-lock seul) 26→9, critiques 2→0 ; 30/34 + PG16 4/4, typecheck, lint, build ; bun.lockb inchangé | fusion = déploiement : attend VPS2 stable ; restent nodemailer, zod (majeures) et la chaîne nitro/miniflare ; PR #15 non touchée
+
 2026-12-25 | KLEAN (Queue C) | klean/xss-qx66-20261225 | PR, gate Coolify | GHSA-qx66-fv34-fjm8 : react-start 1.168.60; typecheck/lint/tests/build OK | fusion = déploiement Coolify (VPS2 injoignable) : retenue
 
 2026-12-20 | ChatGPT GPT-6 (signé) | feat/smtp-server-only → PR #11 | PR #11, preuve Chromium isolée | Paramètres des témoins : le dialogue natif reçoit le focus au clavier, bloque les commandes derrière lui, se ferme avec Échap et rend le focus au bouton. Le retrait persiste et la fermeture simple conserve le choix. Régression reproduite sur le blob 0f5ed857 puis corrigée sur f8ccc51f. | Attendre les contrôles exacts de la PR et la preuve de disponibilité et de SMTP déjà requise avant livraison.
